@@ -1,7 +1,7 @@
 {
-  "body_han_count": 5815,
-  "figures": 8,
-  "tables": 6,
+  "body_han_count": 5762,
+  "figures": 6,
+  "tables": 5,
   "equations": 5,
   "docx": "E:\\人工智能基础\\TSP-AIbasement\\report\\学号待填写+姓名待填写+实践作业.docx",
   "packaged_renderer": {
@@ -10,7 +10,7 @@
   },
   "preview": {
     "pdf": "E:\\人工智能基础\\TSP-AIbasement\\report\\学号待填写+姓名待填写+实践作业.pdf",
-    "pages": 14,
+    "pages": 13,
     "dpi": 150,
     "contact_sheet": "E:\\人工智能基础\\TSP-AIbasement\\tmp\\report-preview\\contact-sheet.png",
     "page_images": [
@@ -26,8 +26,7 @@
       "E:\\人工智能基础\\TSP-AIbasement\\tmp\\report-preview\\page-10.png",
       "E:\\人工智能基础\\TSP-AIbasement\\tmp\\report-preview\\page-11.png",
       "E:\\人工智能基础\\TSP-AIbasement\\tmp\\report-preview\\page-12.png",
-      "E:\\人工智能基础\\TSP-AIbasement\\tmp\\report-preview\\page-13.png",
-      "E:\\人工智能基础\\TSP-AIbasement\\tmp\\report-preview\\page-14.png"
+      "E:\\人工智能基础\\TSP-AIbasement\\tmp\\report-preview\\page-13.png"
     ]
   },
   "pdf": "E:\\人工智能基础\\TSP-AIbasement\\report\\学号待填写+姓名待填写+实践作业.pdf"

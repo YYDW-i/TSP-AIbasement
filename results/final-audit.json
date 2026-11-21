@@ -9,11 +9,24 @@
     "all_valid": true,
     "raw_sha256": "d509ef3b7188ac962fad43c44623ee34eaea9c5a5db8b2ae871421256df92e27"
   },
-  "body_han": 5815,
-  "pdf_pages": 14,
-  "figures": 8,
+  "frontier_compare": {
+    "records": 560,
+    "independent_instances": 20,
+    "all_valid": true,
+    "optimal_certificates": 20,
+    "postprocess_local_stop_checked": 280,
+    "raw_sha256": "098df23304713a4555dcab1d4a248b8c1c2b54af675a6a937aff38f4c798dff6",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "checkpoint_sha256": "77a65b3a38f18c42aa2bf25b3607cd48aa0cff0808ab2f2d2742ca075a2a03fe"
+  },
+  "body_han": 5762,
+  "pdf_pages": 13,
+  "figures": 6,
+  "tables": 5,
+  "equations": 5,
+  "content_sha256": "ded63a97337dc44e4c1ec6d2750ac0960af6dc030d0ef3f8fab698261c6cac1b",
   "report_sha256": {
-    "学号待填写+姓名待填写+实践作业.docx": "3043c8188b12cf82a464a4cbd4ac5694ad768a6c51c0a5b01c751c7a207cad12",
-    "学号待填写+姓名待填写+实践作业.pdf": "9a77c72fab52ba1450e372c9af192d42fe09586f34fe1bf41f481fab9214ac6b"
+    "学号待填写+姓名待填写+实践作业.docx": "1701e5b528282ba75b1783400b7872c7853bb90f0ca7f5580ff72dfe8d3105f8",
+    "学号待填写+姓名待填写+实践作业.pdf": "c6e8bb842fbb7843041b1918e4bed81b85a981d8b24b7238bea112715903bb8f"
   }
 }

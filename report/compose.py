@@ -1,80 +1,283 @@
-"""读取正式统计与完整轨迹，组装可审计报告源；所有数值由文件计算。"""
+"""从保存的课程实验与前沿同实例实测生成报告，不在组稿时运行求解。"""
+import gzip
 import json
 import re
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from experiments.run import read_records
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+FRONTIER_METHODS = ['NN', 'NN+2opt', 'DECODE', 'DECODE+2opt', 'GA_E', 'GA_E+2opt',
+                    'AS', 'AS+2opt', 'DEITSP4', 'DEITSP4+2opt', 'DEITSP16', 'DEITSP16+2opt']
+FRONTIER_LABEL = {
+    'NN': '最近邻', 'NN+2opt': '最近邻+2-opt', 'DECODE': '无学习解码',
+    'DECODE+2opt': '无学习解码+2-opt', 'GA_E': '精英遗传', 'GA_E+2opt': '精英遗传+后处理',
+    'AS': '经典蚁群', 'AS+2opt': '经典蚁群+后处理', 'DEITSP4': 'DEITSP 4步',
+    'DEITSP4+2opt': 'DEITSP 4步+2-opt', 'DEITSP16': 'DEITSP 16步',
+    'DEITSP16+2opt': 'DEITSP 16步+2-opt',
+}
 
 
-def para(text): return {'type':'paragraph','text':text}
-def eq(text,number): return {'type':'equation','text':text,'number':str(number)}
-def fig(name,caption): return {'type':'figure','path':f'figures/full/{name}.png','caption':caption}
-def table(caption,headers,rows): return {'type':'table','caption':caption,'headers':headers,'rows':rows}
+def para(text): return {'type': 'paragraph', 'text': text}
+def eq(text, number): return {'type': 'equation', 'text': text, 'number': str(number)}
+def fig(name, caption, folder='full'):
+    return {'type': 'figure', 'path': f'figures/{folder}/{name}.png', 'caption': caption}
+def table(caption, headers, rows):
+    return {'type': 'table', 'caption': caption, 'headers': headers, 'rows': rows}
+def section(title, *blocks): return {'title': title, 'blocks': list(blocks)}
 
 
-def compose():
-    summary=pd.read_csv(ROOT/'results/full/summary.csv')
-    paired=pd.read_csv(ROOT/'results/full/paired.csv')
-    records=read_records(ROOT/'results/full'); good=[r for r in records if r['status']=='ok']
-    def stat(inst,alg,group='main_eval'):
-        return summary[(summary.instance==inst)&(summary.algorithm==alg)&(summary.group==group)].iloc[0]
-    def runs(inst,alg,group='main_eval'):
-        return [r for r in good if r['instance']==inst and r['algorithm']==alg and r['group']==group]
-    def pair(inst,before,after,group='main_eval'):
-        return paired[(paired.instance==inst)&(paired.before==before)&(paired.after==after)&(paired.group==group)].iloc[0]
-    from experiments.analyze import LABEL
-    chapters=[]
-    chapters.append({'title':'第一章 绪论与问题定义','blocks':[
-        para('仓储设备巡检与物流站点访问经常需要确定访问次序。本文把这些应用抽象为标准对称旅行商问题：给定城市及任意两城之间的固定对称距离，寻找恰好访问每座城市一次并返回起点的最短闭环。本文不引入车辆容量、时间窗或动态道路约束，所得结论仅适用于这一静态模型。二维坐标用于构造测试实例，标准数据则严格采用各自规定的距离规则。'),
-        para('旅行商问题具有简单的目标函数与迅速增长的排列空间，适合在同一应用中比较人工智能的不同表示方式。符号搜索维护可解释的离散状态，神经网络把约束转化为能量，进化与群智能通过群体反馈探索排列，强化学习从连续决策回报中更新价值。方法间的差异既来自优化规则，也来自表示、初始化和可用计算预算，因此不能仅凭一次最短路径判断整体优劣。'),
-        para('本文围绕求解质量、时间、稳定性及规模边界设计分组实验，以精确算法验证小规模正确性，以独立种子评价随机方法，并通过遗传与蚁群消融考察局部搜索的实际作用。研究贡献是课程知识的统一实现、可追踪的比较与有边界的机制分析，所用混合策略均为已有技术的工程组合，不宣称原创算法突破。')
-    ]})
-    chapters.append({'title':'第二章 多范式人工智能求解技术方案','sections':[
-        {'title':'2.1 统一目标与符号搜索','blocks':[
-            eq('L(π) = Σₜ₌₀ⁿ⁻² d(πₜ, πₜ₊₁) + d(πₙ₋₁, π₀),    d(i,j) = d(j,i)',1),
-            para('排列π包含全部城市，闭环边由统一评价器加入，程序内部不重复存储起点。最近邻每步选择最近未访问城市，提供具有距离先验的确定性基线；二边交换即二段路径反转，以减少边长为接受条件。模拟退火允许按温度相关概率接受变差路径，借助扰动跳出单调改进的限制；这些基础方法用于建立比较坐标，不包装为创新算法[1—2]。'),
-            para('Held–Karp以访问集合和终点建立动态规划，保留到达同一状态的最小成本[3]。A*状态为当前位置与已访问集合，优先级为已付成本加剩余下界[4]。生成树下界由未访问城市的最小生成树、当前位置接入边与返回起点边组成；任一完成路线都必须承担这些连接成本，因此下界可采纳。零启发式也使用显式闭环终点，避免遗漏回程距离。两者在六至十二城比较最优性与搜索节点。') ]},
-        {'title':'2.2 神经能量与试错学习','blocks':[
-            eq('E(V) = A C(V)/2 + B ΣᵢₜVᵢₜ(1−Vᵢₜ)/2 + D L(V) + T H(V)',2),
-            para('式中，约束函数C为所有行和与列和偏离一的平方和，连续长度项L为相邻访问位置的活动乘积按城市间距加权求和，位置按闭环循环。负二元熵函数H是活动值乘其对数与剩余活动值乘其对数之和，不能把它的符号解释为鼓励同样方向的信息熵。参数分别控制约束、二值吸引、距离与神经响应温度；约束敏感性组固定二值项权重为四，避免同时改变两个惩罚来源。'),
-            para('Hopfield使用城市与访问位置活动矩阵，行列项要求每城和每位置只出现一次，二值项推动活动接近零或一，距离项鼓励短边，熵项对应连续神经元响应[5]。程序积分膜电位动力学，以回溯步长检查能量不增，没有调用通用优化器代替网络。阈值化矩阵必须单独验证；非法矩阵经贪心一一指派修复，修复路径质量与原始合法率分别报告。网络内距离归一化，输出仍用原距离评分。'),
-            eq('dU/dt = −U − ∂E₀/∂V,    V = sigmoid(U/T),    E₀ = E − T H(V)',3),
-            para('膜电位的泄漏项与能量梯度共同驱动连续状态，活动由温度化逻辑函数给出，实际离散步长经能量回溯缩减。二值阈值化会改变连续解性质，因此梯度数值验证、能量单调检查和路径合法性检查分别执行，彼此不能替代。路径修复不再更新网络权重，也不算作神经网络学会了约束。'),
-            eq('Q(s,a) ← Q(s,a) + α[r + maxₐ′∈合法动作 Q(s′,a′) − Q(s,a)]',4),
-            para('Q学习状态同时包含当前城市和访问集合，动作掩码排除已访问城市，末步奖励加入返回起点的距离，折扣取一[6]。探索率随回合衰减，训练结束后用贪心策略单独评估；合法完成率只表示走完闭环，不表示达到最优。表格随可达集合增长，故训练限于六、八、十城，且每个实例分别训练，不声称获得跨实例泛化能力。终止状态的后继价值按零处理，不对空动作集取最大值；完整回合累计奖励恰等于闭环距离的负值，这一恒等式纳入测试。有限回合和衰减探索不保证满足理论收敛所需的无限充分访问条件。') ]},
-        {'title':'2.3 进化群智能与混合改进','blocks':[
-            para('遗传算法沿用选择与变异的进化框架[7]，以排列为染色体，锦标赛选择后进行顺序交叉，保留一个父本片段并按另一个父本的相对次序填充，其后交换变异，因而后代天然合法。实验分别关闭与开启精英保留、有限二边交换，构成四组消融。多样性定义为各个体相对历史最好路线的平均无向边差异，数值下降反映边结构趋同，但不能单独证明陷入局部最优。'),
-            eq('p(i→j) ∝ τᵢⱼᵅ(1/dᵢⱼ)ᵝ,    τ ← (1−ρ)τ + Δτ',5),
-            para('经典蚁群按信息素与逆距离共同构路，每代全部蚂蚁沉积信息素并蒸发[8]。最大最小蚁群改为历史最好路径沉积，并将信息素限制在上下界之间[9]。本实现上界由最好长度和蒸发率计算，下界为上界的固定比例；不包含所有文献变体中的重启机制。四组蚁群消融保持相同实例，逐代记录选城分布的归一化熵，区分概率集中与性能停滞。'),
-            para('粒子群更新沿用连续位置与速度框架[10]，本文用随机键排序适配城市访问次序。这一编码保证排列合法，却意味着连续的小位移未必对应路径的平滑变化。遗传和蚁群的局部搜索均以首改进二边交换完成，每条候选路径最多检查城市数个交换，局部候选与完整目标共享预算。该设计能量化探索与局部修整的竞争；前沿扩散求解器的条件与实测状态另在第五章说明。') ]}
-    ]})
-    env=json.loads((ROOT/'results/full/environment.json').read_text(encoding='utf-8'))
-    hardware=env.get('hardware') or json.loads((ROOT/'results/hardware.json').read_text(encoding='utf-8'))
-    memory_label=f"约{hardware['total_memory_gib']:.1f}GiB物理内存" if hardware.get('total_memory_gib') else '未记录物理内存容量'
-    chapters.append({'title':'第三章 实验环境与评价方法','blocks':[
-        para(f'实验在Windows平台的同一Python进程串行运行，Python {env["python"].split()[0]}、NumPy {env["numpy"]}，处理器为{hardware["cpu"]}，系统报告{env["cpu_count"]}个逻辑处理器与{memory_label}。二维随机实例采用固定PCG64种子，在单位正方形均匀生成；正式与调参实例的种子完全分离。六至十二城以动态规划给出最优值；二十、五十、一百城的未知最优值不计算最优误差。TSPLIB的eil51、berlin52、kroA100最优值分别为426、7542、21282，已用官方下载的最优路径复算[12]。'),
-        para('标准实例逐边采用欧氏距离加零点五后向下取整，随机实例保留浮点欧氏距离。常规随机方法各运行二十个配对种子，神经及调参组各十个种子；确定性基线只运行一次。正式对照分为两千次评价预算及零点二秒时间预算，局部候选也计数，所有局部搜索计入总时间。完整目标与常数规模增量的成本不同，评价预算不等价于浮点运算预算；时间截止允许一个原子操作收尾。'),
-        para('报告均值、最好值、标准差、时间、评价次数及已知最优误差。置信区间采用t分布近似的百分之九十五种子均值区间；改进比较按同实例同种子配对，使用符号秩检验、对预设七十二项主组比较作Holm校正，报告秩二列相关效应；均值区间未作同时覆盖校正。推断条件于固定实例，不能把随机种子当作独立问题样本。参数实验与正式测试分别保存，完整配置、源码哈希、运行状态和轨迹均可追溯。')
-    ]})
-    # 第四章在所有数据完成后计算，不挑选最幸运种子代替总体结果。
-    chapters.append(results_chapter(stat,runs,pair,good,LABEL,table,fig,para))
-    chapters.append({'title':'第五章 前沿方法拓展与讨论','blocks':[
-        para('DEITSP是发表于KDD二〇二五年的扩散式非自回归旅行商求解方法，正式论文、作者机构记录和官方仓库已交叉核验[11]。其基本路线是学习边连接结构的分布，通过并行预测与迭代更新产生候选图，再经解码构造路线。与逐城选择相比，并行边预测具有潜在的批量推理优势；这些是论文方法与模型结构的介绍，不是本次测得的速度结论。'),
-        para('本项目保存官方代码固定提交的依赖、关键源码与MIT许可证证据，核对到二十、五十和一百城的三个预训练权重入口；未观察到单独的权重许可证声明。本机确有笔记本独立显卡，但系统Python环境中的PyTorch是CPU构建，不能由显卡存在推断推理已具备加速。官方环境为较旧的Python及PyTorch组合，还依赖神经训练框架和本地编译扩展；本次未搭建完整兼容环境，也未下载加载权重与官方测试集。预检脚本实际返回未就绪状态，没有运行模型推理。'),
-        para('因此本报告不提供DEITSP路径长度、推理秒数或与经典方法的性能排名，也不把论文结果写成本项目结果。此处限制是集成尚未完成，而不是已证明模型不能在CPU或本机运行。后续应在隔离环境锁定依赖与权重哈希，先验证官方小实例，再对相同输入比较原模型及模型后二边交换，同时分别记录预处理、推理、解码和局搜时间。'),
-        para('官方评价代码使用实数欧氏距离，而本项目标准实例使用逐边取整；即使坐标相同也必须重新统一评分。学习式方法把部分搜索成本转移至离线训练，预训练权重承载先验，比较时应披露训练样本、算力和分布。单位正方形上训练出的统计规律能否迁移至结构化城市分布，需要专门的跨分布测试；仅在训练规模得到短路线不能证明普适优势。传统方法可直接适应给定距离矩阵，但每个新实例需重新搜索，两类成本应按实际使用次数评估。')
-    ]})
-    chapters.append({'title':'第六章 总结与展望','blocks':[
-        para('本实验完成了统一对称模型下的精确搜索、连续神经优化、进化计算、群智能和表格强化学习实现，并保留全部正式结果与中断记录。小规模精确交叉验证保障评价正确，双预算消融说明算法结论依赖计算资源的分配。能量下降、合法输出与路径最优是不同性质，群体结构趋同也不自动等同于算法失败。'),
-        para('后续优先增加独立实例数量，使用更长时间预算检验预算与机制之间可能的交互，再按问题规模调整局部搜索份额。对神经方法需改进可行解码并分离训练与迁移测试；对前沿模型应补齐可运行环境后再报告实测。上述扩展对应本次证据的具体不足，不能用更多算法名称替代验证。')
-    ]})
-    references=[
-        '[1] Croes G A. A Method for Solving Traveling-Salesman Problems. Operations Research, 1958, 6(6):791–812. DOI:10.1287/opre.6.6.791.',
-        '[2] Kirkpatrick S, Gelatt C D, Vecchi M P. Optimization by Simulated Annealing. Science, 1983, 220:671–680. DOI:10.1126/science.220.4598.671.',
-        '[3] Held M, Karp R M. A Dynamic Programming Approach to Sequencing Problems. J SIAM, 1962,10(1):196–210. DOI:10.1137/0110015.',
+def load_frontier_data(root=ROOT):
+    """结果不齐则停止，避免覆盖成一份没有真实前沿实验的最终稿。"""
+    directory = root / 'results/frontier_compare'
+    required = ['runs.csv', 'instance_summary.csv', 'summary.csv', 'paired.csv',
+                'environment.json', 'reference.json', 'instances.json']
+    missing = [name for name in required if not (directory / name).is_file()]
+    if missing:
+        raise FileNotFoundError('前沿实测尚未齐备，暂不覆盖报告：' + ', '.join(missing))
+    data = {name: pd.read_csv(directory / f'{name}.csv')
+            for name in ['runs', 'instance_summary', 'summary', 'paired']}
+    for name in ['environment', 'reference', 'instances']:
+        data[name] = json.loads((directory / f'{name}.json').read_text(encoding='utf-8'))
+    config = directory / 'config.json'
+    data['config'] = json.loads(config.read_text(encoding='utf-8')) if config.exists() else {}
+    jobs = directory / 'jobs.json'
+    data['jobs'] = json.loads(jobs.read_text(encoding='utf-8')) if jobs.exists() else {}
+    if data['jobs'].get('status') != 'complete':
+        raise ValueError('前沿任务尚未完整结束，暂不覆盖正式报告')
+    references = data['reference']
+    if not references or not all(r.get('metadata', {}).get('optimal') is True
+                                 and r['metadata'].get('status') == 0
+                                 and r['metadata'].get('mip_gap', 1) <= 1e-8 for r in references):
+        raise ValueError('前沿参考尚未全部取得最优性证书')
+    with gzip.open(directory / 'raw.jsonl.gz', 'rt', encoding='utf-8') as stream:
+        data['raw'] = [json.loads(line) for line in stream if line.strip()]
+    runs = data['runs']
+    needed = {'instance', 'method', 'seed', 'length', 'optimal_length', 'gap_pct', 'elapsed', 'valid', 'postprocess_seconds'}
+    if not needed.issubset(runs.columns):
+        raise ValueError(f'前沿runs.csv缺列：{sorted(needed - set(runs.columns))}')
+    if set(FRONTIER_METHODS) - set(runs.method):
+        raise ValueError('前沿实验缺少预定方法')
+    if not runs.valid.astype(str).str.lower().isin(['true', '1']).all():
+        raise ValueError('前沿结果包含非法路线，应先完成审计')
+    if not np.isfinite(runs[['length', 'optimal_length', 'gap_pct', 'elapsed']].to_numpy(float)).all():
+        raise ValueError('前沿结果包含非有限数值')
+    if (runs.optimal_length <= 0).any() or (runs.gap_pct < -1e-6).any():
+        raise ValueError('前沿最优参考或Gap不一致')
+    instances = data['instance_summary']
+    expected = set(instances.instance.unique())
+    for method in FRONTIER_METHODS:
+        rows = instances[instances.method == method]
+        if set(rows.instance) != expected or rows.instance.duplicated().any():
+            raise ValueError(f'{method}的实例聚合不齐备')
+    data['n_instances'] = len(expected)
+    return data
+
+
+def front_stat(frontier, method):
+    rows = frontier['summary'][frontier['summary'].method == method]
+    if len(rows) != 1: raise ValueError(f'统计缺失或重复：{method}')
+    return rows.iloc[0]
+
+
+def instance_difference(frontier, lhs, rhs):
+    values = frontier['instance_summary'].pivot(index='instance', columns='method', values='mean_gap_pct')
+    return (values[lhs] - values[rhs]).to_numpy(float)
+
+
+def difference_words(value):
+    if abs(value) < .005: return '相差不足0.01个百分点'
+    return ('低' if value < 0 else '高') + f'{abs(value):.2f}个百分点'
+
+
+def introduction():
+    return {'title': '第一章 应用问题与研究目标', 'blocks': [
+        para('仓储巡检与物流站点访问都涉及访问次序。本文把场景抽象为标准对称旅行商问题：给定城市及固定对称距离，寻找恰好访问每座城市一次并返回起点的最短闭环。它描述单条路线的次序优化，不含车辆容量、时间窗和动态路况。二维坐标提供几何结构，距离规则决定优化目标，因而随机欧氏实例与标准取整实例分别评分。'),
+        para('这一问题既能用离散搜索逐步构路，也能把排列约束嵌入神经能量，或通过进化、信息素反馈及试错学习改善决策。课程第1讲将这些列为人工智能的重要实现途径[13]。本文不以方法数量衡量完成度，而比较同一目标在不同表示下的可行性、求解质量与资源开销，并说明课程原理怎样被适配到具体问题。'),
+        para('研究集中回答三个问题：状态和约束表示为何影响搜索效率与合法性；局部搜索改善当前路径，为何未必改善受限预算下的整体求解；预训练神经求解器在同一批新实例上表现如何，其收益来自预测、解码还是后处理。小规模精确结果建立校验基准，课程实验揭示机制边界，新增独立实例检验DEITSP真实推理。所有组合均为已有技术的工程实现，不宣称原创算法。'),
+        para('应用价值在于说明何时应选可校验搜索、简单局部改进或带训练先验的求解器，并把选择理由落实为可重复的数据，而不是只提供一条看似较短的路线。'),
+    ]}
+
+
+def methods_chapter():
+    return {'title': '第二章 课程技术方案与科学依据', 'sections': [
+        section('2.1 统一目标与课程实现路径',
+            eq('L(π) = Σₜ d(πₜ, π₍ₜ₊₁₎),    πₙ = π₀', 1),
+            para('排列π必须覆盖全部城市且无重复，最后一条边计入回程。统一评价器独立检查合法性与闭环长度，避免把不同表示的内部目标直接比较。最近邻提供距离先验，二边交换通过反转一段次序替换两条边；模拟退火允许概率接受变差路线[1—2]。这些是比较基线，Held–Karp动态规划仅作小规模最优参考[3]。表1对应课程实现途径、核心模型及优化学习规则。'),
+            table('表1 课程原理到TSP模型与更新机制的对应', ['课程实现途径', '核心模型', '优化或学习规则'], [
+                ['符号搜索（第4讲）', '访问集合与当前位置', 'A*、MST可采纳下界'],
+                ['连接主义（第3讲）', '城市—位置活动矩阵', '能量动力学、约束惩罚'],
+                ['进化计算（第5讲）', '合法排列种群', '选择、OX交叉、变异、精英'],
+                ['群智能（第6讲）', '信息素图、随机键群体', '蒸发沉积与界限、速度更新'],
+                ['强化学习（第7讲）', '含访问历史的状态与动作', 'Q更新、动作掩码、探索衰减'],
+            ])),
+        section('2.2 状态、约束与序贯决策',
+            eq('f(s) = g(s) + h(s)', 2),
+            para('第4讲PDF第50—51、59—65页讨论A*与可采纳性[15]。本项目固定起点，以当前城市和已访问集合建状态；下界取未访问城市的最小生成树，加当前位置接入边及返回起点边。任一完成路线都承担这些连接成本，故不会高估；未访问集合为空时直接计回程。MST是依据课内原理设计的TSP适配，不是课件现成公式[4]。'),
+            eq('E = A C(V)/2 + B ΣV(1−V)/2 + D L(V) + T H(V)', 3),
+            para('第3讲PDF第87—90页用城市—位置矩阵说明TSP能量[14]。本实现采用连续变体：行列平方约束C要求每城、每位置各出现一次，二值项推动活动趋近零或一，距离项L鼓励短边，负二元熵H对应连续响应。膜电位积分并回溯步长检查能量不增；它依据课程模型适配，没有逐式复现课件第89页。阈值化后仍须检查排列，非法输出的指派修复与原始合法率分开统计[5]。'),
+            eq('Q(s,a) ← Q(s,a) + α[r + max Q(s′,a′) − Q(s,a)]', 4),
+            para('Q学习依据第7讲PDF第23—32页的状态、回报与价值更新[18]。状态含当前位置与访问集合，动作掩码排除已访问城市；奖励为负边长，末步再减回程，折扣取一，使完整回报等于负闭环长度。项目在课件简化替换式上加入学习率α平滑；终止后继价值为零，不对空动作集求最大。训练后单独评估无探索策略；它是同实例表格学习，不是跨实例通用模型[6]。')),
+        section('2.3 群体优化与前沿拓展',
+            para('第5讲PDF第48—57页强调表示、选择、算子及探索开发[16]。GA用锦标赛选择、OX顺序交叉与交换变异：保留一段并按另一父本相对次序补齐，后代天然为合法排列。OX是为TSP选择的适配算子，精英与有限2-opt分别开关形成消融。边多样性记录结构趋同，但趋同不等于已陷入局部最优[7]。'),
+            eq('p(i→j) ∝ τᵢⱼᵅ(1/dᵢⱼ)ᵝ,    τ ← (1−ρ)τ + Δτ', 5),
+            para('第6讲PDF第32—35、40页直接讲AS与MMAS[17]。AS全蚂蚁沉积，MMAS改为历史最好沉积并截断上下界；ρ统一指蒸发率，上界取Q除以ρ与最好长度之积，下界为上界除以两倍城市数。本变体未实现重启或沉积对象切换，AS到MMAS同时改变两项机制，不能只归因于边界[8—9]。PSO保留连续速度更新，用随机键排序生成排列；这是课内连续模型的离散适配，小位移未必平滑改变路径[10]。DEITSP使用离线学得的边结构先验，经扩散推理和解码构路，属于课外拓展[11]。'),
+            para('方案的合理性来自表示与问题结构相匹配。排列编码和动作掩码直接排除重复访问，网络能量则把硬约束转为软惩罚，必须检验离散输出；两者获得可行解的机制不同。动态规划与Q表都区分访问历史，状态随子集数量增长；Hopfield活动数量按城市数平方增长，却不保证找到能量的全局最低点。有限群体避免枚举全部状态，但仍需足够多的候选探索。故精确、能量和学习实验分规模安排，不能强迫全部方法同规模排名。'),
+            para('遗传局搜与信息素界限选作优化对象，是因为它们分别改变局部开发份额和群体反馈，能够设计开关对照并记录实际执行机会。参数组只改一项、使用独立点集，避免为解释测试结果反向挑参；细参数与全部配置保存在项目文件中。')),
+    ]}
+
+
+def design_chapter(frontier, env):
+    budget = frontier.get('config', {}).get('locked_seconds', 1.)
+    return {'title': '第三章 实验设计与评价口径', 'blocks': [
+        para(f'课程主组在Windows、Python {env["python"].split()[0]}、NumPy {env["numpy"]}下串行运行，处理器为i5-13450HX。PCG64固定种子生成六至一百城实例，调参与测试点集分离，精确算法限于六至十二城。eil51、berlin52、kroA100按TSPLIB逐边欧氏距离加零点五取整，官方最优值经路径复算[12]；随机实例保留实数欧氏距离。'),
+        para('常规随机方法每固定实例运行二十种子，神经及参数组十种子，确定性基线一次。课程组分别设两千次共同计数及零点二秒软时限，完整路径评价与2-opt增量候选各计一次，二者成本不同。保存实际代数、构路数与局搜份额，初始化和局搜均计时。主组配对检验采用符号秩与Holm校正，推断仅限固定实例的种子波动。'),
+        para(f'新增比较采用{frontier["n_instances"]}个自建TSP20点集，其中编号零沿用旧test20，其余由独立种子生成，并非官方测试集。共享坐标与float64欧氏评分，混合整数规划验证最优参考。GA_E、AS各三种子、每次{budget:g}秒CPU预算；DEITSP四步和十六步各三种子，在GPU推理并分记各阶段时间，加载与预热单列。先每实例内平均，再跨实例配对，三种子不等于三个独立问题；无学习解码检验规则自身贡献。'),
+        para('新增后处理对同一基础路线使用同一首改进2-opt，完整扫描无改进才自然结束，额外时间计入总成本，区别于旧群体内部受限局搜。Gap均依据已验证最优值。CPU搜索和GPU推理的时间是本机工程指标，不代表等算力；训练未重跑，权重指纹、设备与适配随结果保存。'),
+        para('最优参考须同时通过路线复算和求解器最优状态、上下界差检查；近似解仅合法不算完成认证。新增差值区间用实例级重采样，标准差区分跨实例难度与实例内随机波动，不以六十次运行制造更大的独立样本量。'),
+    ]}
+
+
+def results_chapter(stat, runs, pair, good, LABEL=None, table=table, fig=fig, para=para):
+    exact = [r for r in good if r['group'] == 'exact']
+    exact_rows = []
+    for n in [6, 8, 10, 12]:
+        rr = {r['algorithm']: r for r in exact if r['n'] == n}
+        exact_rows.append([n, f'{rr["HK"]["length"]:.6f}', rr['A0']['metadata']['expanded'],
+                           rr['AMST']['metadata']['expanded'], f'{rr["A0"]["elapsed"]:.5f}', f'{rr["AMST"]["elapsed"]:.5f}'])
+    h12, a0, am = [next(r for r in exact if r['algorithm'] == a and r['n'] == 12) for a in ['HK', 'A0', 'AMST']]
+    nn, opt, ac, ga, ps = [stat('test50', a) for a in ['NN', '2opt', 'AS', 'GA_E', 'PSO']]
+    def sensitivity(algorithm, key, values):
+        return [float(np.mean([r['length'] for r in good if r['group'] == 'sensitivity'
+                               and r['algorithm'] == algorithm and r['params'].get(key) == v])) for v in values]
+    mutation = sensitivity('GA', 'mutation_rate', [.05, .2, .6])
+    psos = sensitivity('PSO', 'inertia', [.3, .7, .95])
+    pe, pm = pair('test50', 'GA', 'GA_E'), pair('test50', 'AS', 'MMAS')
+    pg, pgt = pair('test50', 'GA_E', 'GA_EL'), pair('test50', 'GA_E', 'GA_EL', 'main_time')
+    g, gt, get = stat('test50', 'GA_EL'), stat('test50', 'GA_EL', 'main_time'), stat('test50', 'GA_E', 'main_time')
+    def mean_meta(records, key): return float(np.mean([r['metadata'][key] for r in records]))
+    er, tr = runs('test50', 'GA_EL'), runs('test50', 'GA_EL', 'main_time')
+    budget_rows = []
+    for group, budget in [('main_eval', '2000次计数'), ('main_time', '0.2秒')]:
+        for algorithm, label in [('GA_E', '精英遗传'), ('GA_EL', '群体内混合遗传')]:
+            s, rr = stat('test50', algorithm, group), runs('test50', algorithm, group)
+            budget_rows.append([budget, label, f'{s["mean"]:.3f}', f'{mean_meta(rr,"objective_evaluations"):.1f}',
+                                f'{mean_meta(rr,"local_search_evaluations"):.1f}', f'{s["mean_seconds"]:.4f}'])
+    validation = pd.read_csv(ROOT / 'results/validation/diagnostics.csv')
+    vm, vg = validation.groupby('algorithm').length.mean(), validation.groupby('algorithm').complete_generations.min()
+    hop = [r for r in good if r['group'] == 'sensitivity' and r['algorithm'] == 'Hopfield']
+    rates = [np.mean([r['metadata']['raw_valid'] for r in hop if r['params']['penalty'] == v]) * 100 for v in [.5, 2., 8.]]
+    neural_rows = []
+    for n in [6, 8, 10]:
+        hr, qr = runs(f'test{n}', 'Hopfield', 'neural'), runs(f'test{n}', 'Q', 'neural')
+        neural_rows.append([n, f'{sum(r["metadata"]["raw_valid"] for r in hr)}/{len(hr)}',
+                            f'{np.mean([r["gap_pct"] for r in hr]):.2f}', f'{np.mean([r["gap_pct"] for r in qr]):.2f}',
+                            f'{np.mean([r["metadata"]["training_seconds"] for r in qr]):.3f}'])
+    return {'title': '第四章 课程实验结果与原因分析', 'sections': [
+        section('4.1 表示、先验与搜索效率',
+            para(f'表2中动态规划、零启发和MST启发均得到相同最优长度。十二城长度为{h12["length"]:.6f}，零启发扩展{a0["metadata"]["expanded"]}个节点，MST仅{am["metadata"]["expanded"]}个。有效下界把不可能优于当前候选的状态延后或排除，表明课程启发式在该实例确实减少无效扩展；时间也下降，但比例受下界计算与缓存影响。它没有改变集合状态指数增长的性质，不能由十二城结果外推百城精确求解能力。'),
+            table('表2 小规模精确交叉验证（两种A*与动态规划同值）', ['城市数', '最优长度', '零启发扩展', 'MST扩展', '零启发秒数', 'MST秒数'], exact_rows),
+            para(f'五十城固定计数组中，最近邻长度{nn["mean"]:.3f}，受限2-opt后{opt["mean"]:.3f}，经典蚁群均值{ac["mean"]:.3f}，精英遗传{ga["mean"]:.3f}，随机键粒子群{ps["mean"]:.3f}。最近邻与蚁群直接利用短边信息，随机排列群体需先从大量交叉边中寻找结构。起点和每候选开销不同，故这里只能判断配置在本预算下的实用表现，不能把差距全部归给范式。标准实例也未给出统一赢家：本组eil51以退火均值较短，berlin52与kroA100以AS较短，完整结果保存在统计文件。'),
+            para('同一规模还有不同几何难度，三个随机实例的规模变化同时改变点集。精确状态复杂度与群体表示的内存差异可由模型解释，具体质量下降却不能只由三个点归因于规模。验证需每个规模多个独立点集，并在相同成本下重复。这也是新增组改用独立实例而不只增加种子的原因。')),
+        section('4.2 参数与群体反馈为何没有单调收益',
+            para(f'图1使用独立调参点集，每档十种子。GA变异率0.05、0.2、0.6对应均值{mutation[0]:.3f}、{mutation[1]:.3f}、{mutation[2]:.3f}，呈非单调。过少变异可能缺乏新边，过多又可能破坏已保留结构，中档在此例取得较好平衡；但三个档位与一个点集不能确定通用最佳参数。PSO惯性0.3、0.7、0.95对应{psos[0]:.3f}、{psos[1]:.3f}、{psos[2]:.3f}。大惯性较差与随机键扰动不平滑相容，因未测排序翻转率，尚不能确认机制。'),
+            para(f'精英机制降低五十城群体边多样性，但GA到GA_E的均值差为{pe["mean_delta"]:.3f}，Holm校正p值{pe["p_holm"]:.3f}，不足以支持稳定提升，也不能证明等效。AS到MMAS差为{pm["mean_delta"]:.3f}，差值区间跨零。最好沉积增强集中、下界保留弱边机会，两种作用可以竞争；对照同时改变沉积对象与界限，不能声称已分离上下界的独立作用。下一步应分别只改沉积对象或截断，结合选城熵与更新后构路检查。'),
+            para(f'AS在五十城的种子标准差为{ac["std"]:.3f}，GA_E为{ga["std"]:.3f}。这说明本点集上前者重复结果更集中，不能把只运行一次的确定性最近邻称为统计上更稳定。收敛曲线变平也可能是预算不足、群体趋同或暂时没有更优候选，应同时读多样性、轨迹长度和种子波动，而不是自动写成陷入局部最优。'),
+            para('蒸发率的三档变化没有产生数量级差异，与变异率和惯性效应大小也不能直接跨算法相比：它们的搜索轨迹与初始质量不同。有效的参数分析应先指出本组变化方向，再说明保留历史与增加探索的竞争，并提出能区分替代解释的验证。仅增加一张参数曲线，不会自动建立因果机制。'),
+            fig('05_sensitivity', '图1 独立调参实例的参数效应；误差线为种子标准差')),
+        section('4.3 局部修整与全局探索的预算竞争',
+            para(f'局搜对当前路线只接受缩短操作，却不保证整个限额求解器更优。图2与表3中，五十城精英遗传在计数组均值{ga["mean"]:.3f}，群体内混合后{g["mean"]:.3f}，配对相对长度平均升高{abs(pg["relative_improvement_pct"]):.2f}%。改为零点二秒后，均值从{get["mean"]:.3f}降至{gt["mean"]:.3f}，配对平均降低{pgt["relative_improvement_pct"]:.2f}%。两种资源约束产生反转，必须把优化规则及成本制度合起来解释。'),
+            table('表3 五十城遗传局搜的预算分解（各20种子）', ['预算', '配置', '平均长度', '完整候选', '局搜候选', '秒数'], budget_rows),
+            para(f'计数组混合遗传完整候选平均{mean_meta(er,"objective_evaluations"):.0f}个、局搜候选{mean_meta(er,"local_search_evaluations"):.0f}个；时间组分别{mean_meta(tr,"objective_evaluations"):.1f}与{mean_meta(tr,"local_search_evaluations"):.1f}。完整评价读取整条路径，增量检查仅看四条边，却被各记一单位。局搜用尽计数时，减少的是产生新个体的机会，不是已接受的交换使路线变长。因此“同样两千评价”并不代表同等计算量；固定时间更接近本机在线成本，但原子操作收尾仍会软超时。'),
+            para('一百城旧计数组更加直接：局搜遗传只生成二十个初始个体，三十个种群尚未初始化完，完整代数为零；局搜蚁群只在结尾更新一次信息素，没有后续采样。此时比较精英开关或AS/MMAS不能检验跨代保留和概率反馈。保留结果能发现设计问题，却不应当作算法机制失效的证据。'),
+            para('三十个初始个体若每个都检查至多一百个局部候选，理论上初始化便可能超过两千计数。因预算从程序开始统一计入，短预算下观察到的相同配置结果是执行路径相同，不是精英保留或信息素界限理论上无效。设计消融时应先看机制是否发生，再讨论质量差，不能仅比较算法名字。'),
+            para(f'另追加一百城、两万次计数、十种子的事后验证。精英与混合遗传均值{vm["GA_E"]:.3f}、{vm["GA_EL"]:.3f}，分别完成至少{int(vg["GA_E"])}与{int(vg["GA_EL"])}个完整代；后者仅评价199条完整路线，局搜检查19801次。AS_L、MMAS_L均经历九个完整群体轮及更新后再次构路，均值{vm["AS_L"]:.3f}、{vm["MMAS_L"]:.3f}。这排除了完全未启动机制的障碍，仍未控制探索份额，不能证明邻域本身有害。'),
+            para('改进应针对份额：降低群体内局搜频率，只修整少量精英，或放到最终输出后。后一方案能让同一路径直接配对，又不截断群体搜索；新增组据此检验局部改进空间。它没有替代旧消融，也不等于群体内融合已经改善。后续应在多个独立点集绘制时间质量曲线，区分初始化、探索深度和局搜强度的交互。'),
+            para('局搜候选固定顺序还可能使有限配额偏向先扫描的边。把配额简单加大只能改变深度，不会检验扫描偏差；可在同一份额下随机化边顺序或使用近邻候选集，再对比接受交换数与最好长度。此建议直接来自当前实现的截断方式，尚未运行，因此不能列作本次已获得的优化收益。'),
+            fig('03_ablation', '图2 五十城四组GA与四组蚁群的双预算结果；误差线为种子标准差')),
+        section('4.4 能量可行性与有限回合学习的边界',
+            para(f'图3固定二值项，仅改变八城约束惩罚0.5、2、8，原始合法率{rates[0]:.0f}%、{rates[1]:.0f}%、{rates[2]:.0f}%。低惩罚允许距离和二值项补偿约束违反，提高惩罚后本组可行性改善；但表4神经主组虽都输出合法排列，平均误差仍随实例从六城到十城增大。能量下降、阈值排列可行、路线最优是三个不同命题。非法输出修复后评分包含指派贡献，原始合法率始终单列。'),
+            table('表4 同实例网络与Q策略的边界（各10种子）', ['城市数', 'Hopfield原始合法', 'Hopfield平均Gap%', 'Q平均Gap%', 'Q训练秒数'], neural_rows),
+            para('Q学习六城达到最优，八城和十城仍有明显误差；固定五千回合不随集合状态空间同步增长，有限探索覆盖可能不足。训练回报混有探索动作，不能当作最终贪心策略质量。独立调参中提高学习率、衰减探索可改善部分结果，但未记录逐状态访问，覆盖不足仍是待验证解释。训练秒数与极短的策略查询应分开，不能只以查询时间宣传学习比从头搜索更快。'),
+            para('惩罚加大也不应无限推高：当约束已满足，继续增强可能主要改变动力学尺度和数值步长，而非自动缩短路线。本组只有三个档位，较高两档都合法，下一步应同时记录回溯次数、距离项与约束项，而不是只追求更低总能量。对Q学习同样要比较相同训练成本下的策略，训练中偶然发现的最好路线不能冒充最终价值表的决策能力。'),
+            para('负结果分别涉及表示约束、资源份额和有限训练，不是一种统一的“算法失败”。截止竞态曾使旧批次中断，修复后已整批重跑，原记录保留；它属于程序问题，不用于解释算法质量。接下来应先测合法性与动作覆盖，再改惩罚调度或探索，避免把曲线更平滑当成模型改善。'),
+            fig('06_hopfield', '图3 Hopfield能量轨迹与十种子的原始合法率；能量不等于路线长度')),
+    ]}
+
+
+def frontier_chapter(frontier):
+    s = lambda method: front_stat(frontier, method)
+    s4, s16, p4, p16 = [s(m) for m in ['DEITSP4', 'DEITSP16', 'DEITSP4+2opt', 'DEITSP16+2opt']]
+    nn, greedy, ga, ants = [s(m) for m in ['NN+2opt', 'DECODE', 'GA_E', 'AS']]
+    delta = instance_difference(frontier, 'DEITSP16', 'DEITSP4')
+    post_delta = instance_difference(frontier, 'DEITSP16+2opt', 'NN+2opt')
+    model_post = instance_difference(frontier, 'DEITSP16+2opt', 'DEITSP16')
+    rows = [[FRONTIER_LABEL[m], f'{s(m).mean_length:.4f}', f'{s(m).mean_gap_pct:.3f}±{s(m).std_gap_pct:.3f}',
+             f'{s(m+"+2opt").mean_gap_pct:.3f}±{s(m+"+2opt").std_gap_pct:.3f}',
+             f'{s(m).mean_elapsed:.4f}', f'{s(m+"+2opt").mean_postprocess_seconds:.4f}']
+            for m in ['NN', 'DECODE', 'GA_E', 'AS', 'DEITSP4', 'DEITSP16']]
+    counts = frontier['runs'].groupby('method').candidate_count.mean()
+    jobs, environment = frontier['jobs'], frontier['environment']
+    steps_pair = frontier['paired'][(frontier['paired'].lhs == 'DEITSP16') & (frontier['paired'].rhs == 'DEITSP4')].iloc[0]
+    ants_pair = frontier['paired'][(frontier['paired'].lhs == 'DEITSP16+2opt') & (frontier['paired'].rhs == 'AS+2opt')].iloc[0]
+    interval_comment = ('各实例均无差异，区间退化为零；这是本组输出一致，不是任意输入上等效的证明。' if np.all(abs(delta) < 1e-8) else
+                       '区间跨零，现有样本不足以确认步数产生稳定质量差异。'
+                        if steps_pair.ci_low <= 0 <= steps_pair.ci_high else
+                        '区间未跨零，差异在此批实例较一致，但不能外推其他规模和分布。')
+    step_post_delta = float(p16.mean_gap_pct - p4.mean_gap_pct)
+    if abs(step_post_delta) + .005 < abs(float(delta.mean())):
+        interaction = '后处理缩小了两档差距，说明局部修整吸收了部分初始质量差异。'
+    elif abs(step_post_delta) > abs(float(delta.mean())) + .005:
+        interaction = '后处理没有缩小两档差距，初始结构可能使局搜进入不同邻域，需更多实例确认。'
+    else:
+        interaction = '后处理也未拉开两档差距，额外推理在本组未转化为质量收益。'
+    learned_comment = ('解码阶段已超过无学习规则，支持预训练边结构在本组提供额外信息。'
+                       if s16.mean_gap_pct < greedy.mean_gap_pct - .005 else
+                       '解码阶段没有明显超过无学习规则，现有数据不支持把质量收益全部归给网络。')
+    raw4 = {(r['instance'], r['seed']): r for r in frontier['raw'] if r['method'] == 'DEITSP4'}
+    raw16 = {(r['instance'], r['seed']): r for r in frontier['raw'] if r['method'] == 'DEITSP16'}
+    common = sorted(raw4.keys() & raw16.keys())
+    same_routes = sum(raw4[key]['route'] == raw16[key]['route'] for key in common)
+    first_choices = [sum(r['metadata'].get('chosen_candidate') == 0 for r in records.values())
+                     for records in [raw4, raw16]]
+    return {'title': '第五章 预训练DEITSP的同实例实测', 'sections': [
+        section('5.1 真实推理流程与比较',
+            para('本次加载官方TSP20权重，固定源码提交d6f128b6，严格核对网络参数，GPU执行真实扩散推理。为兼容当前环境，适配器调用未改动的网络、扩散源码及官方NumPy解码，未重建旧训练框架。每次从热图候选中选解码最短者；这是有记录的推理兼容适配，不等于完整训练复现。无学习解码保留规则、去除预训练预测，帮助区分先验与后处理贡献。'),
+            para(f'表5与图4汇总{frontier["n_instances"]}个实例种子均值。四步、十六步平均Gap均为{s16.mean_gap_pct:.4f}%，精英遗传与AS为{ga.mean_gap_pct:.2f}%、{ants.mean_gap_pct:.2f}%，最近邻完整2-opt为{nn.mean_gap_pct:.2f}%。十六步相较无学习解码误差{difference_words(float(s16.mean_gap_pct-greedy.mean_gap_pct))}。质量收益伴随成本：最近邻2-opt仅{nn.mean_elapsed:.4f}秒，不能宣称模型整体更快。'),
+            para(f'无学习组给同一官方解码器输入常数热图，仍保留距离启发，因此不是完全随机构路。{learned_comment}但模型有多个候选而常数组只有一个，这个对照检验整条预测解码流程，不是严格控制候选数量后的纯网络因果效应。'),
+            table('表5 TSP20基础输出及同路径后处理（Gap均值±跨实例标准差，耗时为秒）', ['基础方法', '基础平均长度', '基础Gap%', '后处理Gap%', '基础秒数', '额外2-opt'], rows),
+            fig('quality_time', '图4 同实例质量与本机端到端时间；CPU与GPU为不同硬件配置', 'frontier_compare')),
+        section('5.2 后处理、步数和实际成本',
+            para(f'官方评价本含2-opt，本次先保存无局搜解码，再统一首改进后处理。图5十六步Gap由{s16.mean_gap_pct:.4f}%降至{p16.mean_gap_pct:.4f}%，额外{p16.mean_postprocess_seconds:.4f}秒，仅{int((model_post < -1e-8).sum())}个实例改善。相较最近邻2-opt误差{difference_words(float(post_delta.mean()))}；与AS后处理比较的校正p值{ants_pair.p_holm:.3f}，未支持稳定优于充分运行蚁群。剩余邻域空间很小，不等于所有路线都已全局最优。'),
+            para(f'图6四步与十六步在{int((abs(delta) <= 1e-8).sum())}个实例持平，后处理Gap同为{p16.mean_gap_pct:.4f}%。实际产生{counts["DEITSP4"]:.0f}与{counts["DEITSP16"]:.0f}个热图候选，但平均端到端时间从{s4.mean_elapsed:.3f}增至{s16.mean_elapsed:.3f}秒，约{float(s16.mean_elapsed/s4.mean_elapsed):.2f}倍。{interaction}步数同时改变候选数量，后续还需控制采样规模，不能把一组结果当通用最佳设置。'),
+            para(f'逐项核对{len(common)}个同实例同种子组合，{same_routes}组最终路线完全相同；两档分别{first_choices[0]}、{first_choices[1]}次选中首张热图。后续候选从未更短，说明本组保留全部中间预测时，首张已决定输出，后续计算仅增加成本；更难点集或更大规模是否仍冗余，尚无证据。'),
+            para(f'实例级配对差的百分之九十五重采样区间为[{steps_pair.ci_low:.2f}, {steps_pair.ci_high:.2f}]个百分点，负值表示十六步更好。{interval_comment}这里按实例重采样，没有把同一点集的三个种子作为三个独立问题；跨实例标准差也包含问题难度，不能误读为模型随机稳定性。'),
+            para(f'实测设备为{environment["gpu"]}，PyTorch {environment["packages"]["torch"]}、CUDA {environment["cuda"]}；模型加载{jobs["load_seconds"]:.3f}秒，独立点集预热{jobs["warmup_seconds"]:.3f}秒，均未摊入表5。图6把主要阶段拆开，若反复求解可复用加载成本；单次调用则应考虑冷启动。本组串行逐实例计时，没有实际测量批量加速。'),
+            para('时间包含输入、GPU预测、CPU解码与局搜，硬件差异不能推出算力效率。离线训练由既有权重承载，本项目未测训练成本；同规模均匀点集尚未验证结构化分布与跨规模。进一步应保持解码与评分再改变分布，不能引用论文成绩代替本机结果。'),
+            fig('postprocess', '图5 统一2-opt收益与额外时间；误差线为实例级改善量标准差', 'frontier_compare'),
+            fig('steps', '图6 四步与十六步的实例级质量及分阶段成本', 'frontier_compare')),
+    ]}
+
+
+def conclusion(frontier):
+    s16, p16, nn = [front_stat(frontier, m) for m in ['DEITSP16', 'DEITSP16+2opt', 'NN+2opt']]
+    return {'title': '第六章 总结、局限与改进方向', 'blocks': [
+        para('本研究把访问次序转化为统一的合法排列与闭环评价，完成课程搜索、神经能量、进化群智能及表格学习的实际比较。最明确的搜索证据是十二城MST与零启发保持同一最优值，扩展由11265降至54。合理下界能够节约搜索，但不消除指数规模限制；很小且要求最优的应用应优先利用精确验证，而非仅选一次最短的随机路线。'),
+        para('混合优化取决于资源分配。五十城局搜遗传在共同计数下较差，在固定时间下改善；一百城旧配置未完成初始化，扩大预算后仍只给少量完整候选。结果支持调整局搜份额，不能支持二边交换本身有害。实际应保留充分全局探索，再比较低频精英局搜与最终后处理，并将新增时间计入收益，不能靠增加计算量宣布方法更好。'),
+        para('网络与学习表明，可行性和质量必须分开。Hopfield提高约束惩罚能改善原始合法率，合法排列仍可能次优；Q学习六城成功并不保证固定回合适应更大集合状态空间。下一步优先记录约束违反与状态动作覆盖，再调整惩罚或探索，不以能量下降、训练回报提高或完成率代替路线质量。'),
+        para(f'前沿拓展完成真实权重推理。DEITSP在{frontier["n_instances"]}个TSP20上平均Gap为{s16.mean_gap_pct:.4f}%，统一2-opt后{p16.mean_gap_pct:.4f}%，最近邻2-opt为{nn.mean_gap_pct:.2f}%。四步与十六步质量相同，后者耗时更长，说明额外推理未必值得；简单2-opt仍是毫秒级基线。预训练、候选解码及局搜共同参与，不能把收益全归网络或只引用前向时间。'),
+        para('主要限制是经典主组多为固定点集的种子重复，新增组仅覆盖少量同规模均匀实例，尚未测训练成本。CPU与GPU比较提供工程取舍，未实现等算力。后续优先扩充独立实例与结构化分布，再检验局搜频率和时间质量曲线，最后扩规模与真实批量推理。每步保持统一评分、完整失败记录和实例级配对，检验本次解释能否迁移。'),
+        para('课程实践的收获是建立从问题表示、更新机制到可检验结论的链条；选择方法时，应同时回答输出是否可行、质量依据是什么、成本由谁承担。负结果只有在机制真正执行且比较口径清楚时，才能成为后续改进的可靠起点。'),
+    ]}
+
+
+def references():
+    return [
+        '[1] Croes G A. A Method for Solving Traveling-Salesman Problems. Operations Research,1958,6(6):791–812. DOI:10.1287/opre.6.6.791.',
+        '[2] Kirkpatrick S, Gelatt C D, Vecchi M P. Optimization by Simulated Annealing. Science,1983,220:671–680. DOI:10.1126/science.220.4598.671.',
+        '[3] Held M, Karp R M. A Dynamic Programming Approach to Sequencing Problems. J SIAM,1962,10(1):196–210. DOI:10.1137/0110015.',
         '[4] Hart P, Nilsson N, Raphael B. A Formal Basis for the Heuristic Determination of Minimum Cost Paths. IEEE TSSC,1968,4(2):100–107. DOI:10.1109/TSSC.1968.300136.',
         '[5] Hopfield J J, Tank D W. “Neural” computation of decisions in optimization problems. Biological Cybernetics,1985,52:141–152. DOI:10.1007/BF00339943.',
         '[6] Watkins C J C H, Dayan P. Q-Learning. Machine Learning,1992,8:279–292. DOI:10.1023/A:1022676722315.',
@@ -82,108 +285,61 @@ def compose():
         '[8] Dorigo M, Maniezzo V, Colorni A. Ant system: optimization by a colony of cooperating agents. IEEE TSMC B,1996,26(1):29–41. DOI:10.1109/3477.484436.',
         '[9] Stützle T, Hoos H H. MAX–MIN Ant System. Future Generation Computer Systems,2000,16:889–914. DOI:10.1016/S0167-739X(00)00043-1.',
         '[10] Kennedy J, Eberhart R. Particle swarm optimization. ICNN’95,1995,4:1942–1948. DOI:10.1109/ICNN.1995.488968.',
-        '[11] Wang M, Zhou Y, Cao Z, et al. An Efficient Diffusion-based Non-Autoregressive Solver for Traveling Salesman Problem. KDD 2025 V.1:1469–1480. DOI:10.1145/3690624.3709343. 官方代码 https://github.com/DEITSP/DEITSP （访问日期2026-11-21）.',
-        '[12] Reinelt G. TSPLIB95. https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/ （访问日期2026-11-21）.'
+        '[11] Wang M, Zhou Y, Cao Z, et al. An Efficient Diffusion-based Non-Autoregressive Solver for Traveling Salesman Problem. KDD 2025 V.1:1469–1480. DOI:10.1145/3690624.3709343. 官方代码：https://github.com/DEITSP/DEITSP （访问日期2026-11-21）.',
+        '[12] Reinelt G. TSPLIB95. https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/ （访问日期2026-11-21）.',
+        '[13] 《人工智能基础》课程课件，第1讲Introduction2026，PDF第44—59、63页，本地教学资料，2026.',
+        '[14] 《人工智能基础》课程课件，第3讲Artificial Neural Network2026，PDF第71—74、83—91页，本地教学资料，2026.',
+        '[15] 《人工智能基础》课程课件，第4讲Search and Problem Solving2026，PDF第14—15、50—51、59—65页，本地教学资料，2026.',
+        '[16] 《人工智能基础》课程课件，第5讲Evolutionary Computation 2026，PDF第42—57、71—76页，本地教学资料，2026.',
+        '[17] 《人工智能基础》课程课件，第6讲Swarm Intelligence2026，PDF第28—40、46—51页，本地教学资料，2026.',
+        '[18] 《人工智能基础》课程课件，第7讲Nouvelle AI2026，PDF第23—32页，本地教学资料，2026.',
     ]
-    content=dict(title='旅行商问题的多范式人工智能求解与混合优化实验',subtitle='人工智能基础课程期末实践报告 2026—2027学年第一学期',author='学号：待填写    姓名：待填写',chapters=chapters,references=references)
-    content['cover_title']='旅行商问题的多范式人工智能\n求解与混合优化实验'
-    (ROOT/'report/content.json').write_text(json.dumps(content,ensure_ascii=False,indent=2),encoding='utf-8')
-    texts=[]; counts={}
-    for ch in chapters:
-        blocks=ch.get('blocks',[])+[b for s in ch.get('sections',[]) for b in s['blocks']]
-        text='\n\n'.join(b['text'] for b in blocks if b['type']=='paragraph'); counts[ch['title']]=len(re.findall(r'[\u4e00-\u9fff]',text)); texts.append(ch['title']+'\n\n'+text)
-    counts['total']=sum(counts.values()); (ROOT/'report/word_count.json').write_text(json.dumps(counts,ensure_ascii=False,indent=2),encoding='utf-8')
-    (ROOT/'report/正文.txt').write_text('\n\n'.join(texts),encoding='utf-8')
-    print(json.dumps(counts,ensure_ascii=False)); return content
 
 
-def results_chapter(stat,runs,pair,good,LABEL,table,fig,para):
-    def direction(p): return '降低' if p>=0 else '升高'
-    def trace_steps(inst,alg,group='main_eval'):
-        return [max((v['step'] for v in r['history']),default=0) for r in runs(inst,alg,group)]
-    nn=stat('test50','NN'); opt=stat('test50','2opt'); ga=stat('test50','GA_E'); gl=stat('test50','GA_EL'); ac=stat('test50','AS'); ml=stat('test50','MMAS_L'); ps=stat('test50','PSO')
-    tg=stat('test50','GA_E','main_time'); tl=stat('test50','GA_EL','main_time'); ta=stat('test50','AS','main_time'); tm=stat('test50','MMAS_L','main_time')
-    pg=pair('test50','GA_E','GA_EL'); pa=pair('test50','MMAS','MMAS_L'); pe=pair('test50','GA','GA_E'); pm=pair('test50','AS','MMAS')
-    pgt=pair('test50','GA_E','GA_EL','main_time')
-    ge_runs=runs('test50','GA_EL'); gt_runs=runs('test50','GA_EL','main_time')
-    ge_obj=np.mean([r['metadata']['objective_evaluations'] for r in ge_runs]); ge_ls=np.mean([r['metadata']['local_search_evaluations'] for r in ge_runs])
-    gt_obj=np.mean([r['metadata']['objective_evaluations'] for r in gt_runs]); gt_ls=np.mean([r['metadata']['local_search_evaluations'] for r in gt_runs])
-    timed=[r['elapsed'] for r in good if r['group']=='main_time']
-    small=[r for r in good if r['group']=='exact']
-    h12=next(r for r in small if r['algorithm']=='HK' and r['n']==12); a0=next(r for r in small if r['algorithm']=='A0' and r['n']==12); am=next(r for r in small if r['algorithm']=='AMST' and r['n']==12)
-    def rank_std(name):
-        algs=['NN','2opt','SA','GA','GA_E','GA_L','GA_EL','AS','MMAS','AS_L','MMAS_L','PSO']
-        return min(algs,key=lambda a:stat(name,a)['mean'])
-    std_rows=[]
-    for a in ['NN','2opt','SA','GA','GA_E','GA_L','GA_EL','AS','MMAS','AS_L','MMAS_L','PSO']:
-        std_rows.append([LABEL[a]]+[f'{stat(n,a)["gap_pct"]:.2f}' for n in ['eil51','berlin52','kroA100']])
-    qualities=[]
-    for a in ['NN','2opt','SA','GA','GA_E','GA_L','GA_EL','AS','MMAS','AS_L','MMAS_L','PSO']:
-        s=stat('test50',a); qualities.append([LABEL[a],f'{s["best"]:.3f}',f'{s["mean"]:.3f}±{s["std"]:.3f}',f'{s["mean_seconds"]:.4f}',f'{s["mean_evals"]:.0f}'])
-    neural_rows=[]
-    for n in [6,8,10]:
-        hs=runs(f'test{n}','Hopfield','neural'); qs=runs(f'test{n}','Q','neural')
-        neural_rows.append([n,f'{sum(r["metadata"]["raw_valid"] for r in hs)}/{len(hs)}',f'{np.mean([r["gap_pct"] for r in hs]):.2f}',f'{np.mean([r["gap_pct"] for r in qs]):.2f}',f'{np.mean([r["metadata"]["training_seconds"] for r in qs]):.3f}',f'{np.mean([r["metadata"]["eval_seconds"] for r in qs])*1000:.3f}'])
-    sensitivity=[r for r in good if r['group']=='sensitivity']
-    def sens(alg,key):
-        rs=[r for r in sensitivity if r['algorithm']==alg and key in r['params'] and (key!='alpha' or 'decay' not in r['params'])]
-        values=sorted({r['params'][key] for r in rs}); return [(v,np.mean([r['length'] for r in rs if r['params'][key]==v])) for v in values]
-    gm=sens('GA','mutation_rate'); pi=sens('PSO','inertia'); rho=sens('AS','rho'); qa=sens('Q','alpha'); qd=sens('Q','decay')
-    hop=[r for r in sensitivity if r['algorithm']=='Hopfield']; hv=sorted({r['params']['penalty'] for r in hop}); hr=[np.mean([r['metadata']['raw_valid'] for r in hop if r['params']['penalty']==v])*100 for v in hv]
-    # 读取由审查问题触发的补充实验，不与预先设计的主组混合。
-    vr=read_records(ROOT/'results/validation'); vrows=[]
-    for alg in ['GA_E','GA_EL','AS_L','MMAS_L']:
-        rs=[r for r in vr if r['algorithm']==alg and r['status']=='ok']
-        vrows.append([LABEL[alg],f'{np.mean([r["length"] for r in rs]):.3f}',f'{np.std([r["length"] for r in rs],ddof=1):.3f}',f'{np.mean([r["elapsed"] for r in rs]):.3f}',str(min(max(h['step'] for h in r['history']) for r in rs)),len(rs)])
-    vmeans={a:np.mean([r['length'] for r in vr if r['algorithm']==a and r['status']=='ok']) for a in ['GA_E','GA_EL','AS_L','MMAS_L']}
-    vobj={a:np.mean([r['metadata']['objective_evaluations'] for r in vr if r['algorithm']==a and r['status']=='ok']) for a in ['GA_E','GA_EL']}
-    g100=trace_steps('test100','GA_EL'); a100=trace_steps('test100','AS_L')
-    entropy=[]
-    for alg in ['AS','MMAS']:
-        rs=runs('test50',alg); entropy.append((alg,float(np.mean([r['history'][-1]['entropy'] for r in rs]))))
-    divers=[]
-    for alg in ['GA','GA_E']:
-        rs=runs('test50',alg); divers.append((alg,float(np.mean([r['history'][-1]['diversity'] for r in rs]))))
-    sections=[]
-    sections.append({'title':'4.1 正确性与多范式结果','blocks':[
-        para(f'表1显示，六至十二城的动态规划、零启发与生成树启发搜索所得长度完全一致。十二城时，零启发扩展{a0["metadata"]["expanded"]}个节点，生成树启发扩展{am["metadata"]["expanded"]}个，动态规划保存{h12["metadata"]["states"]}个状态。图3右图以对数纵轴呈现状态增长，说明有效下界能减少无效扩展，但下界计算与缓存也有开销，节点减少不能直接按比例换算成时间收益。这里的正确性证据限于已测小实例，不意味着消除了指数复杂度。'),
-        table('表1 小规模精确结果与搜索规模', ['城市数','方法','闭环长度','秒数','状态或扩展数'],[[r['n'],LABEL[r['algorithm']],f'{r["length"]:.6f}',f'{r["elapsed"]:.5f}',r['metadata'].get('expanded',r['metadata'].get('states'))] for r in small]),
-        para(f'表2和图1给出固定评价预算的正式结果。在五十城随机实例中，最近邻长度为{nn["mean"]:.3f}，加二边交换后为{opt["mean"]:.3f}；遗传加精英、经典蚁群和随机键粒子群的均值分别为{ga["mean"]:.3f}、{ac["mean"]:.3f}和{ps["mean"]:.3f}。这些配置既有结构先验差异，也有初始化差异：最近邻和退火从短边路径起步，遗传与粒子群从随机群体起步。短预算下基线较强不能单独归因于某一人工智能范式的能力。'),
-        table('表2 五十城随机实例固定两千次评价结果', ['方法','最好值','均值±标准差','平均秒数','评价次数'],qualities),
-        para(f'表3用相同取整距离衡量三个标准实例，按本组均值最短的配置依次为{LABEL[rank_std("eil51")]}、{LABEL[rank_std("berlin52")]}和{LABEL[rank_std("kroA100")]}。这只是给定实例与预算下的观测排序。图1左图纵轴为相对官方最优值的百分比误差，右图箱线展示固定实例的种子波动；不能将原始长度跨实例相加比较。图2只展示若干配置的最好路线，用于观察几何结构，不承担稳定性论证。'),
-        table('表3 标准实例平均最优误差 百分比', ['配置','eil51','berlin52','kroA100'],std_rows),fig('01_quality','图1 标准实例误差与五十城重复实验分布'),fig('08_routes','图2 五十城若干配置的最好闭环示意')
-    ]})
-    sections.append({'title':'4.2 稳定性与规模边界','blocks':[
-        para(f'五十城经典蚁群标准差为{ac["std"]:.3f}，遗传加精英为{ga["std"]:.3f}，粒子群为{ps["std"]:.3f}。这些波动描述算法对随机性的敏感程度，不能与仅运行一次的确定性最近邻直接比较统计稳定性。配对检验保持实例和种子相同，表4同时给出差值区间、校正p值与效应方向。差值定义为改进后减去对照，负值更好；区间跨零时不能仅凭一次最好结果判断提升。'),
-        para('图3左图横轴为城市数，纵轴为固定评价预算的平均时间。每条路径变长会增加构路与完整目标计算成本，而二边交换增量只读取四条边，因此相同次数并不意味着相同实际工作量。蚁群还须为每一步建立合法选城概率，粒子群每次排序随机键，遗传需要交叉和种群诊断。观察到的时间包含这些实现开销，结论适用于本Python实现；向量化或编译后可能改变排序。计时采用固定配置顺序，未随机化顺序或记录温度，后台负载与热状态可能引入时间偏差，因此时间只作为本机预算指标，不外推处理器效率。'),
-        para('动态规划的指数集合状态限制了精确方法的规模，表格学习同样需要区分当前城市及历史集合，神经网络则使用平方数量的活动单元。群体方法保持有限种群，内存增长较温和，却面对阶乘排列空间，固定预算提供的有效覆盖率不断下降。因而本文把精确与强化学习限制在小实例，并将大实例作为有限预算近似优化分析；不同组之间不合并成统一总排行榜。'),para('对称旅行商中，轮转与反向表示同一闭环，排列编码仍保留这些等价状态。精确方法固定起点以消除轮转冗余，群体实现没有统一每个个体的起点，所以个体数不等于不同闭环数。本次多样性使用无向边而非城市位置差异，避免把等价路线误判为结构差异；进一步消除编码冗余是否改善收敛，还需单独消融，不能由表示分析直接断言。'),fig('04_scaling','图3 群体方法时间与精确方法状态数量随规模变化')
-    ]})
-    sections.append({'title':'4.3 收敛与参数的证据','blocks':[
-        para(f'图4横轴为已用评价及局部候选次数，纵轴为历次最好长度的种子均值；多样性面板使用相同实例。五十城基础遗传与精英遗传末代边多样性均值分别为{divers[0][1]:.3f}与{divers[1][1]:.3f}。边结构趋同为探索范围收缩提供证据，但精英与非精英的均值差为{pe["mean_delta"]:.3f}，Holm校正p值为{pe["p_holm"]:.3g}，不能仅凭曲线变平断定精英机制导致早熟或已经找到局部最优。'),
-        para(f'为检验参数解释，图5采用独立调参实例。遗传变异率从{gm[0][0]:g}到{gm[-1][0]:g}时均值由{gm[0][1]:.3f}变为{gm[-1][1]:.3f}；粒子群惯性从{pi[0][0]:g}到{pi[-1][0]:g}时由{pi[0][1]:.3f}变为{pi[-1][1]:.3f}。随机键排序存在次序不变区间，速度较小可能无法改变排列，较大又可能扰乱已知结构，但本组没有直接测量排序翻转频率，因此该机制仍是解释假设。'),
-        para(f'经典蚁群与最大最小蚁群末代选城熵均值为{entropy[0][1]:.3f}与{entropy[1][1]:.3f}，其五十城配对长度差为{pm["mean_delta"]:.3f}。边界截断维持低信息素边的非零概率，同时最好路径沉积会加强集中，两种作用竞争，不能预设最大最小方法必然更分散。蒸发率{rho[0][0]:g}与{rho[-1][0]:g}的独立均值为{rho[0][1]:.3f}和{rho[-1][1]:.3f}。参数图误差线是标准差，三档十次运行不足以确定通用最佳值，也未用测试组反向挑参。'),fig('02_convergence','图4 五十城按代或轮记录的收敛过程与种群边多样性'),fig('05_sensitivity','图5 独立调参实例的关键参数敏感性')
-    ]})
-    pairrows=[]
-    for before,after in [('GA','GA_E'),('GA_E','GA_EL'),('AS','MMAS'),('MMAS','MMAS_L')]:
-        p=pair('test50',before,after); pairrows.append([LABEL[before]+'→'+LABEL[after],f'{p["mean_delta"]:.3f}',f'[{p["ci_low"]:.3f}, {p["ci_high"]:.3f}]',f'{p["p_holm"]:.3g}',f'{p["rank_biserial"]:.2f}'])
-    sections.append({'title':'4.4 混合优化的消融与补充验证','blocks':[
-        para(f'图6给出四组遗传与四组蚁群消融。在五十城固定评价组，加入局搜使精英遗传的平均配对相对长度{direction(pg["relative_improvement_pct"])}{abs(pg["relative_improvement_pct"]):.2f}%，平均时间比为{pg["mean_time_ratio"]:.2f}；最大最小蚁群加入局搜后的变化为{direction(pa["relative_improvement_pct"])}{abs(pa["relative_improvement_pct"]):.2f}%。因此，局部修整本身不会增加已评价候选的长度，也不保证整个群体在固定预算结束时更好：局搜消耗了本可产生新个体或新蚂蚁的次数。'),
-        para(f'这一预算竞争可在一百城轨迹中直接验证：混合遗传的最大代数范围为{min(g100)}至{max(g100)}，局搜蚁群的信息素更新步数为{min(a100)}至{max(a100)}。三十个初始个体各需一次完整评价与最多一百次局部候选，完整初始化就可能超过两千次。此时精英保留尚未作用，两个局搜遗传配置相同不能解释成精英无效；蚁群只有一次末尾更新时，也不能把结果归因于更新后的概率学习。'),
-        para(f'固定时间组提供不同资源约束。五十城精英遗传均值为{tg["mean"]:.3f}，混合后为{tl["mean"]:.3f}；经典蚁群与混合最大最小蚁群分别为{ta["mean"]:.3f}和{tm["mean"]:.3f}。其中遗传局搜配对变化为{direction(pgt["relative_improvement_pct"])}{abs(pgt["relative_improvement_pct"]):.2f}%。两种预算下结论必须并列阅读：常数规模增量通常较便宜，两类截止制度提供不同的候选数量，评价组则在局搜与群体更新之间直接分配次数。这说明预算定义是结论的一部分，而非可以忽略的实验细节。'),
-        para(f'分项计数进一步核对这一解释：五十城混合遗传在评价组平均进行{ge_obj:.1f}次完整路径候选评价和{ge_ls:.1f}次局部候选检查，时间组则为{gt_obj:.1f}次与{gt_ls:.1f}次。局搜并非免费，其代价已经进入两类总量；只是同样一次计数可能读取整条路径或仅四条边。因此两组比较不能相互替代，也不宜用迭代次数统一排行。二边交换配额固定为城市数还偏向先扫描到的边，后续可随机化扫描或采用候选边集，在保持总成本可测的前提下检验扫描顺序的影响。'),
-        para(f'时间组{len(timed)}次实际耗时平均{np.mean(timed):.3f}秒，最大{max(timed):.3f}秒；原子操作收尾及调度会越过截止，所得比较属于软时间上限，不能解释为严格等时。'),
-        table('表4 五十城固定评价预算的配对比较', ['配置变化','均值差','95%差值区间','校正p值','秩效应'],pairrows),fig('03_ablation','图6 五十城固定评价与固定时间预算消融'),
-        para(f'针对初始化不足，另追加一百城、二万次评价、十个配对种子的验证，表5保留全部结果，未并入预先设计的主组。精英遗传与混合遗传均值为{vmeans["GA_E"]:.3f}与{vmeans["GA_EL"]:.3f}，两组局搜蚁群为{vmeans["AS_L"]:.3f}与{vmeans["MMAS_L"]:.3f}。表中实际最大步数表明机制得以展开，而非只完成种群初始化。该补充排除了“两千预算根本未进入多代”的解释障碍，但一个实例的后验验证仍不能确立普遍因果关系。应进一步调整局搜配额并增加独立实例，识别搜索深度与全局探索的交互。'),
-        para(f'多代展开后混合遗传仍较差，因此初始化不足并非唯一解释。分项记录显示，混合组完整候选平均只有{vobj["GA_EL"]:.0f}个，精英组为{vobj["GA_E"]:.0f}个；局搜继续占据大量计数。增加总预算并没有自动解决探索机会的分配问题，后续应改变局搜频率或只优化少量精英。这个负结果针对当前配额与扫描策略，不能推广为二边交换邻域本身无效。'),
-        table('表5 一百城二万次评价的补充验证', ['配置','均值','标准差','平均秒数','步数下限','成功数'],vrows)
-    ]})
-    sections.append({'title':'4.5 神经与强化学习及失败分析','blocks':[
-        para(f'图7将能量与原始合法率分开。固定二值权重后，约束权重为{hv[0]:g}、{hv[1]:g}、{hv[2]:g}时，八城原始合法率分别为{hr[0]:.0f}%、{hr[1]:.0f}%、{hr[2]:.0f}%。能量降低只说明连续系统向其能量的低处移动；约束、二值项与距离项可以互相补偿，不能推出阈值矩阵必为排列，更不能推出路线全局最优。非法输出被修复后的长度可用于工程比较，却同时包含修复规则贡献。若进一步改进，应分别考察约束调度和解码策略，而不是只提高能量曲线的平滑程度。'),
-        table('表6 小规模网络原始合法性与Q学习评估', ['城市数','网络原始合法','网络合法或修复误差%','Q策略误差%','训练秒数','评估毫秒'],neural_rows),fig('06_hopfield','图7 八城种子0的能量轨迹与十种子的原始合法率'),
-        para(f'图8左图对种子零按五十回合窗口汇总真实训练回报，右图为训练后贪心评估误差。独立调参中，学习率{qa[0][0]:g}与{qa[-1][0]:g}对应长度{qa[0][1]:.3f}与{qa[-1][1]:.3f}，探索衰减{qd[0][0]:g}与{qd[-1][0]:g}对应{qd[0][1]:.3f}与{qd[-1][1]:.3f}。本组未衰减配置较弱，持续高探索可能分散有限回合的价值更新；尚未测量逐状态动作覆盖，不能将其写成已证实原因。训练回报还混入探索动作，不必单调提高。表6区分训练和评估时间，避免将一次极短策略查询与从头搜索的成本混作同一指标。'),
-        para('未达到预期的现象分属不同层次：原始矩阵不合法是模型与解码问题；低预算未启动多代是实验资源限制；运行到截止边界抛异常则是程序错误。首次正式批次曾暴露退火检查预算与实际评价之间的时间竞态，已停止、增加确定性回归测试并从头重跑，原始中断记录仍保存。失败数据不以最优成绩代替，修复后的正式组也不混入旧数据。数据清理只区分运行状态，所有统计均从保存的路径及记录计算。'),fig('07_qlearning','图8 种子0的Q学习训练窗口回报及十种子的策略误差')
-    ]})
-    return {'title':'第四章 实验结果与科学分析','sections':sections}
+def build_content(root=ROOT):
+    frontier = load_frontier_data(root)
+    summary = pd.read_csv(root / 'results/full/summary.csv')
+    paired = pd.read_csv(root / 'results/full/paired.csv')
+    good = [r for r in read_records(root / 'results/full') if r['status'] == 'ok']
+    def stat(instance, algorithm, group='main_eval'):
+        return summary[(summary.instance == instance) & (summary.algorithm == algorithm) & (summary.group == group)].iloc[0]
+    def runs(instance, algorithm, group='main_eval'):
+        return [r for r in good if r['instance'] == instance and r['algorithm'] == algorithm and r['group'] == group]
+    def pair(instance, before, after, group='main_eval'):
+        return paired[(paired.instance == instance) & (paired.before == before) & (paired.after == after) & (paired.group == group)].iloc[0]
+    env = json.loads((root / 'results/full/environment.json').read_text(encoding='utf-8'))
+    chapters = [introduction(), methods_chapter(), design_chapter(frontier, env),
+                results_chapter(stat, runs, pair, good), frontier_chapter(frontier), conclusion(frontier)]
+    return dict(title='旅行商问题的课程人工智能方法与预训练模型实测',
+                cover_title='旅行商问题的课程人工智能方法\n与预训练模型实测',
+                subtitle='人工智能基础课程期末实践报告 2026—2027学年第一学期',
+                author='学号：待填写    姓名：待填写', chapters=chapters, references=references())
 
 
-if __name__=='__main__': compose()
+def body_counts(content):
+    counts = {}
+    for chapter in content['chapters']:
+        blocks = chapter.get('blocks', []) + [b for s in chapter.get('sections', []) for b in s['blocks']]
+        counts[chapter['title']] = sum(len(re.findall(r'[\u4e00-\u9fff]', b['text'])) for b in blocks if b['type'] == 'paragraph')
+    counts['total'] = sum(counts.values())
+    return counts
+
+
+def compose():
+    content = build_content()
+    counts = body_counts(content)
+    if not 5000 <= counts['total'] <= 6000:
+        raise ValueError(f'正文汉字数{counts["total"]}超出5000—6000，暂不覆盖正式报告')
+    texts = []
+    for chapter in content['chapters']:
+        blocks = chapter.get('blocks', []) + [b for s in chapter.get('sections', []) for b in s['blocks']]
+        texts.append(chapter['title'] + '\n\n' + '\n\n'.join(b['text'] for b in blocks if b['type'] == 'paragraph'))
+    (ROOT / 'report/content.json').write_text(json.dumps(content, ensure_ascii=False, indent=2), encoding='utf-8')
+    (ROOT / 'report/正文.txt').write_text('\n\n'.join(texts), encoding='utf-8')
+    (ROOT / 'report/word_count.json').write_text(json.dumps(counts, ensure_ascii=False, indent=2), encoding='utf-8')
+    print(json.dumps(counts, ensure_ascii=False))
+    return content
+
+
+if __name__ == '__main__':
+    compose()

@@ -158,14 +158,17 @@ def main():
     from experiments.analyze import analyze
     analyze(args.results if args.mode=='report' else args.mode)
     if args.mode=='report':
+        from experiments.plot_frontier import plot_frontier
         from report.compose import compose
-        from report.build import build_report
-        content=compose()
-        build_report(content,ROOT/'report'/'学号待填写+姓名待填写+实践作业.docx')
+        from report.build import main as build_main
+        plot_frontier()
+        compose()
+        build_args=['--manifest',str(ROOT/'report'/'build-manifest.json')]
         if os.name=='nt':
-            subprocess.run(['powershell','-NoProfile','-File',str(ROOT/'report'/'export_word.ps1'),'-InputDocx',str(ROOT/'report'/'学号待填写+姓名待填写+实践作业.docx'),'-OutputPdf',str(ROOT/'report'/'学号待填写+姓名待填写+实践作业.pdf')],check=True)
+            build_args.append('--export-pdf')
         else:
             print('已生成 DOCX；请用本地 Word/LibreOffice 导出 PDF 并检查排版。')
+        build_main(build_args)
 
 
 if __name__=='__main__': main()
