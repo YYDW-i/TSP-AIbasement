@@ -87,6 +87,23 @@ def validate_resume(out,jobs,hash_value):
         raise ValueError('续跑源码或配置改变，请使用独立输出目录或从头运行，禁止混合记录')
 
 
+def hardware_info():
+    info=dict(cpu=platform.processor(),logical_processors=os.cpu_count(),total_memory_gib=None)
+    try:
+        if sys.platform=='win32':
+            import ctypes,winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,r'HARDWARE\DESCRIPTION\System\CentralProcessor\0') as key:
+                info['cpu']=winreg.QueryValueEx(key,'ProcessorNameString')[0].strip()
+            class Memory(ctypes.Structure):
+                _fields_=[('length',ctypes.c_ulong),('load',ctypes.c_ulong)]+[(n,ctypes.c_ulonglong) for n in ['total','available','page','available_page','virtual','available_virtual','extended']]
+            memory=Memory(); memory.length=ctypes.sizeof(memory)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory)): info['total_memory_gib']=memory.total/1024**3
+        else:
+            info['total_memory_gib']=os.sysconf('SC_PAGE_SIZE')*os.sysconf('SC_PHYS_PAGES')/1024**3
+    except (OSError,ValueError,AttributeError): pass
+    return info
+
+
 def run(mode,config=None,resume=False):
     out=ROOT/'results'/mode; out.mkdir(parents=True,exist_ok=True)
     instances=make_instances(); jobs=build_jobs(instances,mode,config)
@@ -94,6 +111,7 @@ def run(mode,config=None,resume=False):
     (ROOT/'data'/'generated.json').write_text(json.dumps({k:dict(coords=v.coords.tolist(),seed=v.source,distance_rule=v.distance_rule,known_opt=v.known_opt) for k,v in instances.items() if k.startswith(('test','tune'))},ensure_ascii=False,indent=2),encoding='utf-8')
     version=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
     meta=dict(start_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),python=sys.version,platform=platform.platform(),cpu_count=os.cpu_count(),numpy=np.__version__,git_commit=version,source_hash=source_hash(),mode=mode,config=config,jobs=len(jobs),budget_unit='完整路径评价和2-opt增量候选各计1；不等同FLOP；初始路径/局部搜索均计时',timing='同一进程串行执行，不并行跑计时实验；time截止允许一个原子操作收尾')
+    meta['hardware']=hardware_info()
     (out/'environment.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')
     (out/'jobs.json').write_text(json.dumps(jobs,ensure_ascii=False,indent=2),encoding='utf-8')
     path=out/'raw.jsonl'
