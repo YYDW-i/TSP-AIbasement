@@ -1,5 +1,7 @@
 """从每次真实结果计算统计量并绘制中文图表；不使用手填指标。"""
 import json
+import hashlib
+from datetime import datetime,timezone
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -83,7 +85,7 @@ def analyze(mode='full'):
     # 图2：所有曲线均取同一个正式实例；插值为阶梯最后观测。
     target='test50' if any(r['instance']=='test50' for r in good) else 'test20'
     fig,axes=plt.subplots(1,2,figsize=(10,3.5))
-    for alg in ['GA_E','GA_EL','AS','MMAS_L','PSO']:
+    for alg in ['GA','GA_E','GA_EL','AS','MMAS_L','PSO']:
         runs=[r for r in good if r['group']=='main_eval' and r['instance']==target and r['algorithm']==alg and r['history']]
         if not runs: continue
         grid=np.linspace(1,max(r['max_evals'] for r in runs),100); paths=[]; divers=[]
@@ -98,7 +100,7 @@ def analyze(mode='full'):
             ar=np.array(divers); mask=np.isfinite(ar).any(axis=0); axes[1].plot(grid[mask],np.nanmean(ar[:,mask],axis=0),label=LABEL[alg])
     for ax in axes: ax.set_xlabel('已用目标评价与增量候选次数'); ax.legend(fontsize=8)
     axes[0].set_ylabel('历次最优闭环长度的种子均值'); axes[1].set_ylabel('种群多样性（算法定义见正文）')
-    axes[0].set_title(f'{target} 收敛过程'); axes[1].set_title('遗传种群多样性')
+    axes[0].set_title(f'{target} 收敛过程'); axes[1].set_title('群体边多样性')
     save(fig,'02_convergence')
     # 图3：消融，同一实例两种预算分开展示，避免伪公平排名。
     fig,axes=plt.subplots(1,2,figsize=(10,3.8)); ab=['GA','GA_E','GA_L','GA_EL','AS','MMAS','AS_L','MMAS_L']
@@ -159,6 +161,8 @@ def analyze(mode='full'):
     # 数据审计汇总，不删除失败行。
     audit=dict(total=len(records),ok=len(good),failed=len(records)-len(good),figures=len(list(figdir.glob('*.png'))),groups=df.groupby('group').size().to_dict(),conditional_inference='置信区间与配对检验条件于固定实例；不同种子不等于独立问题样本',failed_jobs=[r['job_id'] for r in records if r['status']!='ok'])
     (out/'audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf-8')
+    provenance=dict(analyzed_at_utc=datetime.now(timezone.utc).isoformat(),analysis_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),raw_gzip_sha256=hashlib.sha256((out/'raw.jsonl.gz').read_bytes()).hexdigest(),confidence='t distribution, two-sided 95%, conditional on instance',paired_family=len(pairs),correction='Holm across all main_eval/main_time predefined pairs',zero_tolerance=1e-10)
+    (out/'analysis-manifest.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(audit,ensure_ascii=False),flush=True)
     return summary
 
