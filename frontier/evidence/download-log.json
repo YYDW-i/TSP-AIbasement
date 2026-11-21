@@ -1,0 +1,153 @@
+[
+  {
+    "path": "frontier/evidence/readme.md",
+    "url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/readme.md",
+    "resolved_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/readme.md",
+    "size": 2605,
+    "sha256": "598f40d5a71780a176825293440bcf1196dd817bcf58a095f1caa033d99b215a",
+    "downloaded_at": "2026-11-21T01:59:39.529173+00:00",
+    "upstream_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "upstream_blob_sha1": "475c5060b00e0c483debd89900a70150578f550e",
+    "pinned_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/readme.md"
+  },
+  {
+    "path": "frontier/evidence/requirements.txt",
+    "url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/requirements.txt",
+    "resolved_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/requirements.txt",
+    "size": 118,
+    "sha256": "7137aec990cbb45b3b67f511090e9012cd10e1544df9719dff89db8b5a8c5c84",
+    "downloaded_at": "2026-11-21T01:59:39.701970+00:00",
+    "upstream_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "upstream_blob_sha1": "efb3282c07dfce6d33fc5cff084d886338bcbcb5",
+    "pinned_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/requirements.txt"
+  },
+  {
+    "path": "frontier/evidence/LICENSE",
+    "url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/LICENSE",
+    "resolved_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/LICENSE",
+    "size": 1063,
+    "sha256": "177eda3315991bface44372571731bbcb02e826c40dce3588c752d0a44dd9e83",
+    "downloaded_at": "2026-11-21T01:59:40.465751+00:00",
+    "upstream_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "upstream_blob_sha1": "7bc49956a43b8e24dc061694a307b4c91b24ae84",
+    "pinned_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/LICENSE"
+  },
+  {
+    "path": "frontier/evidence/train.py",
+    "url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/train.py",
+    "resolved_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/train.py",
+    "size": 4986,
+    "sha256": "eab192d6a8eaef25b8f2113a522515bb4a57598d04fb06698908790df1989dfa",
+    "downloaded_at": "2026-11-21T01:59:40.592052+00:00",
+    "upstream_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "upstream_blob_sha1": "1a33b88773d7f2524c33029e2650ec542fb2a5f1",
+    "pinned_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/train.py"
+  },
+  {
+    "path": "frontier/evidence/tsp_model.py",
+    "url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/tsp_model.py",
+    "resolved_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/tsp_model.py",
+    "size": 8458,
+    "sha256": "aa4d006ee85ad47c983e35ac40d1a8a0b990ffe7fc4c4b840a5cfbd2f71b49f4",
+    "downloaded_at": "2026-11-21T01:59:41.340596+00:00",
+    "upstream_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "upstream_blob_sha1": "00231186fc0d312a0f0859910067defa0d088798",
+    "pinned_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/tsp_model.py"
+  },
+  {
+    "path": "frontier/evidence/tsp_net.py",
+    "url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/tsp_net.py",
+    "resolved_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/tsp_net.py",
+    "size": 11208,
+    "sha256": "78ea8aac5421d9d6cf6e66ed12ea69616d574a11f72e7366c2fe72c9d4efb3c7",
+    "downloaded_at": "2026-11-21T01:59:41.596058+00:00",
+    "upstream_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "upstream_blob_sha1": "f39628e45444708cf415a7a334af1ef2214b27da",
+    "pinned_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/tsp_net.py"
+  },
+  {
+    "path": "frontier/evidence/tsp_data.py",
+    "url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/tsp_data.py",
+    "resolved_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/master/tsp_data.py",
+    "size": 1328,
+    "sha256": "53551ecb7b458a1089e53ed202ce0cd718c2fe8b34f60d9319a59de3ac399880",
+    "downloaded_at": "2026-11-21T01:59:41.211538+00:00",
+    "upstream_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "upstream_blob_sha1": "f937e5fd0ef5aed9f71dd39a84b2f87f236f19fe",
+    "pinned_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/tsp_data.py"
+  },
+  {
+    "path": "frontier/evidence/commit.json",
+    "url": "https://api.github.com/repos/DEITSP/DEITSP/commits/master",
+    "resolved_url": "https://api.github.com/repos/DEITSP/DEITSP/commits/master",
+    "size": 5400,
+    "sha256": "4352bcb6ee01e9b3a70de5b11a7ff3990714296547bdb87b958a3ca3860e56c6",
+    "downloaded_at": "2026-11-21T01:59:41.362195+00:00"
+  },
+  {
+    "path": "frontier/evidence/utils/tsp_utils.py",
+    "url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/utils/tsp_utils.py",
+    "sha256": "6a2b4f80d76a7718d6b693370637e43b2bdac055403350f4704de486407192bf",
+    "bytes": 10938,
+    "downloaded_at": "2026-11-21T02:01:05.495852+00:00",
+    "upstream_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "upstream_blob_sha1": "9224b8d00a1be223fd16cba70f3770507439e5a8",
+    "pinned_url": "https://raw.githubusercontent.com/DEITSP/DEITSP/d6f128b6d94835f6da8eec2a4d55a540af32aeb2/utils/tsp_utils.py"
+  },
+  {
+    "path": "frontier/evidence/tree.json",
+    "url": "https://api.github.com/repos/DEITSP/DEITSP/git/trees/d6f128b6d94835f6da8eec2a4d55a540af32aeb2?recursive=1",
+    "sha256": "34454e8e860fcd96deec6de9c91eb2b226c2cd1d5fccadd24bdc67cbaba0ab17",
+    "bytes": 5520,
+    "downloaded_at": "2026-11-21T02:01:05.453725+00:00"
+  },
+  {
+    "path": "frontier/evidence/TSSC.1968.300136.json",
+    "url": "https://api.crossref.org/works/10.1109/TSSC.1968.300136",
+    "sha256": "ed289d59e6a2c11411405747dc9f2acc3373af9fcde9c77f21853b8875ca1e7b",
+    "bytes": 3323,
+    "downloaded_at": "2026-11-21T02:01:05.746561+00:00"
+  },
+  {
+    "path": "frontier/evidence/3477.484436.json",
+    "url": "https://api.crossref.org/works/10.1109/3477.484436",
+    "sha256": "148fce6b6a7a1862b54eb38074eac4de907e91d76c977ec5eaeee4bfd457abf5",
+    "bytes": 6765,
+    "downloaded_at": "2026-11-21T02:01:05.904388+00:00"
+  },
+  {
+    "path": "frontier/evidence/ICNN.1995.488968.json",
+    "url": "https://api.crossref.org/works/10.1109/ICNN.1995.488968",
+    "sha256": "710e190b781a8d99feff35e82125f6667f80cdc983ea12d63369b916bcf788c7",
+    "bytes": 2734,
+    "downloaded_at": "2026-11-21T02:01:05.673019+00:00"
+  },
+  {
+    "path": "frontier/evidence/3690624.3709343.json",
+    "url": "https://api.crossref.org/works/10.1145/3690624.3709343",
+    "sha256": "294316d47f2c738328206a53dc64794ac872a14be083f8f138a168b53314a3e1",
+    "bytes": 23302,
+    "downloaded_at": "2026-11-21T02:01:06.112822+00:00"
+  },
+  {
+    "path": "frontier/evidence/checkpoint-folder.html",
+    "url": "https://drive.google.com/drive/folders/1YqensFpeH1Sep0yXS6T-jkL5RPPgc_1s?usp=sharing",
+    "bytes": 336540,
+    "sha256": "cf7793e9aaa4b2488956bee8a325cf0e2727ef6e1a9ffb211504e57e5303d393",
+    "downloaded_at": "2026-11-21T02:03:12.801334+00:00"
+  },
+  {
+    "path": "frontier/evidence/numpy-1.21.6-pypi.json",
+    "url": "https://pypi.org/pypi/numpy/1.21.6/json",
+    "bytes": 29623,
+    "sha256": "1243e17440e3915eac67ad7abe0f7ad5d46ad42fefcb53bcff86d2f0c186e9d7",
+    "downloaded_at": "2026-11-21T02:03:12.294903+00:00"
+  },
+  {
+    "path": "frontier/evidence/torch-1.12.1-pypi.json",
+    "url": "https://pypi.org/pypi/torch/1.12.1/json",
+    "bytes": 56912,
+    "sha256": "a64bf0be3708a556a37b2b310b58d321bd527387f4e66daf938c59b17fc85272",
+    "downloaded_at": "2026-11-21T02:03:12.536447+00:00"
+  }
+]

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "retrieved_date": "2026-11-21",
+  "source": "TSPLIB95, Gerhard Reinelt, Heidelberg University",
+  "distance_rule": {
+    "type": "EUC_2D",
+    "formula": "floor(sqrt((xi-xj)^2 + (yi-yj)^2) + 0.5)",
+    "sum": "Sum rounded edge weights, including last-to-first edge.",
+    "warning": "Do not use raw floating-point Euclidean totals or Python round (bankers rounding).",
+    "source_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/tsp95.pdf",
+    "source_section": "Section 2.1, printed page 6 (PDF page 6)"
+  },
+  "best_known_values_evidence": {
+    "path": "data/TSP-BEST.html",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html",
+    "resolved_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html",
+    "size": 13713,
+    "sha256": "024f3968adbbe0275e9ee7f7b86ad5b12e553052e7ec3c0d3d8ef762d1732e8e",
+    "downloaded_at": "2026-11-21T01:59:42.665601+00:00"
+  },
+  "instances": [
+    {
+      "name": "eil51",
+      "dimension": 51,
+      "edge_weight_type": "EUC_2D",
+      "optimum": 426,
+      "optimum_source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html",
+      "files": {
+        "coordinates": {
+          "path": "data/eil51.tsp",
+          "sha256": "66c05ad077ffd64d5778e358bbd16be049f8c8ae880cbd24f034487331d1ccce",
+          "bytes": 579,
+          "source_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/eil51.tsp.gz",
+          "downloaded_at": "2026-11-21T01:59:40.677738+00:00",
+          "archive": {
+            "path": "data/eil51.tsp.gz",
+            "sha256": "7176f94c7ca15c242fa4e9d418c19f326c17695ea1d6b2ea2d3caf8c9d172bbe",
+            "bytes": 386
+          },
+          "transformation": "gzip decompression only; original bytes and line endings preserved"
+        },
+        "optimal_tour": {
+          "path": "data/eil51.opt.tour",
+          "sha256": "fb84e8aba84b163b782d60bc5a6d3d402bccf5d5d77355d03b4713044617c8fc",
+          "bytes": 257,
+          "source_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/eil51.opt.tour.gz",
+          "downloaded_at": "2026-11-21T01:59:40.822619+00:00",
+          "archive": {
+            "path": "data/eil51.opt.tour.gz",
+            "sha256": "291912b6ebbea12b675a3b733772c42c62b611244d74532b37825ff158896d75",
+            "bytes": 216
+          },
+          "transformation": "gzip decompression only; original bytes and line endings preserved"
+        }
+      },
+      "optimal_tour_validation": {
+        "hamiltonian": true,
+        "closed_length": 426,
+        "matches_official_optimum": true,
+        "node_ids": "1-based TSPLIB IDs"
+      },
+      "original_comment": [
+        "51-city problem (Christofides/Eilon)"
+      ]
+    },
+    {
+      "name": "berlin52",
+      "dimension": 52,
+      "edge_weight_type": "EUC_2D",
+      "optimum": 7542,
+      "optimum_source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html",
+      "files": {
+        "coordinates": {
+          "path": "data/berlin52.tsp",
+          "sha256": "8496a5838133e3c3eb25a9fa8893b1ac302593fc8dc325350643a0cabd8abadc",
+          "bytes": 916,
+          "source_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/berlin52.tsp.gz",
+          "downloaded_at": "2026-11-21T01:59:40.672681+00:00",
+          "archive": {
+            "path": "data/berlin52.tsp.gz",
+            "sha256": "5bd7da24ec487b0d0bab1d68c423310297865d0770b31e79e6c99ef7b264b832",
+            "bytes": 472
+          },
+          "transformation": "gzip decompression only; original bytes and line endings preserved"
+        },
+        "optimal_tour": {
+          "path": "data/berlin52.opt.tour",
+          "sha256": "8f3915f397dcdbf9f07bd570fc41faa7e9b3d27391537f048164b2f937d1ccc9",
+          "bytes": 219,
+          "source_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/berlin52.opt.tour.gz",
+          "downloaded_at": "2026-11-21T01:59:40.675598+00:00",
+          "archive": {
+            "path": "data/berlin52.opt.tour.gz",
+            "sha256": "e11a963d3feb97b59e7f092f13bac12f5c7100841c3e550f6a922e275f409898",
+            "bytes": 192
+          },
+          "transformation": "gzip decompression only; original bytes and line endings preserved"
+        }
+      },
+      "optimal_tour_validation": {
+        "hamiltonian": true,
+        "closed_length": 7542,
+        "matches_official_optimum": true,
+        "node_ids": "1-based TSPLIB IDs"
+      },
+      "original_comment": [
+        "52 locations in Berlin (Groetschel)"
+      ]
+    },
+    {
+      "name": "kroA100",
+      "dimension": 100,
+      "edge_weight_type": "EUC_2D",
+      "optimum": 21282,
+      "optimum_source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html",
+      "files": {
+        "coordinates": {
+          "path": "data/kroA100.tsp",
+          "sha256": "e103100c1cf31dfc06be95a9d04011b5a8753bb65a3339594ca34404e574bdf5",
+          "bytes": 1345,
+          "source_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/kroA100.tsp.gz",
+          "downloaded_at": "2026-11-21T01:59:40.830182+00:00",
+          "archive": {
+            "path": "data/kroA100.tsp.gz",
+            "sha256": "016cb494dcd766cc06531c12a9fa79bd348cb21f2b2bbb9edb864951e8de7aa5",
+            "bytes": 792
+          },
+          "transformation": "gzip decompression only; original bytes and line endings preserved"
+        },
+        "optimal_tour": {
+          "path": "data/kroA100.opt.tour",
+          "sha256": "65499d540c5aa7e90750065a5c6ff82f9774f284facf9d29af0146bce4332dd1",
+          "bytes": 409,
+          "source_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/kroA100.opt.tour.gz",
+          "downloaded_at": "2026-11-21T01:59:40.679825+00:00",
+          "archive": {
+            "path": "data/kroA100.opt.tour.gz",
+            "sha256": "884ef503fb9649b662fd598860cacc2038061152a71df2bb5b9597dfc69d1727",
+            "bytes": 293
+          },
+          "transformation": "gzip decompression only; original bytes and line endings preserved"
+        }
+      },
+      "optimal_tour_validation": {
+        "hamiltonian": true,
+        "closed_length": 21282,
+        "matches_official_optimum": true,
+        "node_ids": "1-based TSPLIB IDs"
+      },
+      "original_comment": [
+        "100-city problem A (Krolak/Felts/Nelson)"
+      ]
+    }
+  ],
+  "specification_evidence": {
+    "path": "data/tsp95.pdf",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/tsp95.pdf",
+    "bytes": 137370,
+    "sha256": "4a3c4dd2074301c6aaa31eea1a817fe7edf004f4b805d4f56bb1ce68ed3639d3",
+    "downloaded_at": "2026-11-21T02:03:14.272972+00:00"
+  },
+  "license_note": "No standardized license statement identified on retrieved TSPLIB homepage or optimum list; preserve original contributor attribution; repository code license does not replace third-party data terms."
+}

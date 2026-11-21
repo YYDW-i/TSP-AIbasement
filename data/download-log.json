@@ -1,0 +1,65 @@
+[
+  {
+    "path": "data/eil51.tsp.gz",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/eil51.tsp.gz",
+    "resolved_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/eil51.tsp.gz",
+    "size": 386,
+    "sha256": "7176f94c7ca15c242fa4e9d418c19f326c17695ea1d6b2ea2d3caf8c9d172bbe",
+    "downloaded_at": "2026-11-21T01:59:40.677738+00:00"
+  },
+  {
+    "path": "data/eil51.opt.tour.gz",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/eil51.opt.tour.gz",
+    "resolved_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/eil51.opt.tour.gz",
+    "size": 216,
+    "sha256": "291912b6ebbea12b675a3b733772c42c62b611244d74532b37825ff158896d75",
+    "downloaded_at": "2026-11-21T01:59:40.822619+00:00"
+  },
+  {
+    "path": "data/berlin52.tsp.gz",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/berlin52.tsp.gz",
+    "resolved_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/berlin52.tsp.gz",
+    "size": 472,
+    "sha256": "5bd7da24ec487b0d0bab1d68c423310297865d0770b31e79e6c99ef7b264b832",
+    "downloaded_at": "2026-11-21T01:59:40.672681+00:00"
+  },
+  {
+    "path": "data/berlin52.opt.tour.gz",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/berlin52.opt.tour.gz",
+    "resolved_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/berlin52.opt.tour.gz",
+    "size": 192,
+    "sha256": "e11a963d3feb97b59e7f092f13bac12f5c7100841c3e550f6a922e275f409898",
+    "downloaded_at": "2026-11-21T01:59:40.675598+00:00"
+  },
+  {
+    "path": "data/kroA100.tsp.gz",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/kroA100.tsp.gz",
+    "resolved_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/kroA100.tsp.gz",
+    "size": 792,
+    "sha256": "016cb494dcd766cc06531c12a9fa79bd348cb21f2b2bbb9edb864951e8de7aa5",
+    "downloaded_at": "2026-11-21T01:59:40.830182+00:00"
+  },
+  {
+    "path": "data/kroA100.opt.tour.gz",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/kroA100.opt.tour.gz",
+    "resolved_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/kroA100.opt.tour.gz",
+    "size": 293,
+    "sha256": "884ef503fb9649b662fd598860cacc2038061152a71df2bb5b9597dfc69d1727",
+    "downloaded_at": "2026-11-21T01:59:40.679825+00:00"
+  },
+  {
+    "path": "data/TSP-BEST.html",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html",
+    "resolved_url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html",
+    "size": 13713,
+    "sha256": "024f3968adbbe0275e9ee7f7b86ad5b12e553052e7ec3c0d3d8ef762d1732e8e",
+    "downloaded_at": "2026-11-21T01:59:42.665601+00:00"
+  },
+  {
+    "path": "data/tsp95.pdf",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/tsp95.pdf",
+    "bytes": 137370,
+    "sha256": "4a3c4dd2074301c6aaa31eea1a817fe7edf004f4b805d4f56bb1ce68ed3639d3",
+    "downloaded_at": "2026-11-21T02:03:14.272972+00:00"
+  }
+]

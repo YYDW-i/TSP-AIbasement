@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-11-21T02:02:37.910024+00:00",
+  "python": "3.13.3",
+  "executable": "C:\\Users\\dell\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "official_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+  "packages": {
+    "torch": {
+      "installed": "2.13.0+cpu",
+      "official": "1.12.1+cu113"
+    },
+    "numpy": {
+      "installed": "2.5.2",
+      "official": "1.21.6"
+    },
+    "scipy": {
+      "installed": null,
+      "official": "1.7.3"
+    },
+    "pytorch_lightning": {
+      "installed": null,
+      "official": "1.7.7"
+    },
+    "Cython": {
+      "installed": null,
+      "official": "0.29.33"
+    },
+    "wandb": {
+      "installed": null,
+      "official": "0.13.11"
+    }
+  },
+  "torch_probe": {
+    "returncode": 0,
+    "stdout": "{\"version\": \"2.13.0+cpu\", \"cuda_available\": false, \"cuda_build\": null, \"device_count\": 0, \"cpu_tensor_sum\": 2.0}\n",
+    "stderr": ""
+  },
+  "hardware_gpu_probe": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB, 610.60\n",
+    "stderr": ""
+  },
+  "tools_on_path": {
+    "conda": null,
+    "cl": null,
+    "gcc": "C:\\Program Files\\mingw64\\bin\\gcc.EXE"
+  },
+  "artifacts": {
+    "checkpoint": {
+      "provided": false,
+      "exists": false
+    },
+    "test_data": {
+      "provided": false,
+      "exists": false
+    }
+  },
+  "repo": null,
+  "blockers": [
+    "Version differs from official setup: torch 2.13.0+cpu != 1.12.1+cu113",
+    "Version differs from official setup: numpy 2.5.2 != 1.21.6",
+    "Missing package: scipy",
+    "Missing package: pytorch_lightning",
+    "Missing package: Cython",
+    "Missing package: wandb",
+    "Python differs from official 3.7.16: 3.13.3",
+    "Required artifact not supplied or missing: checkpoint",
+    "Required artifact not supplied or missing: test_data",
+    "Official runnable source checkout not supplied (--repo)"
+  ],
+  "model_inference_executed": false,
+  "status": "preflight_blocked",
+  "limits": "Version/file checks do not prove import compatibility, extension ABI compatibility, or paper reproduction."
+}
