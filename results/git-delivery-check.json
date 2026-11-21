@@ -1,0 +1,29 @@
+{
+  "commit": "9a782f88a1810f98e60ac41784cb63c3ed9f1755",
+  "whitespace_check": "passed with cr-at-eol; preserve native CRLF bytes",
+  "blob_sha256_checked": 22,
+  "paths": [
+    "report/content.json",
+    "report/正文.txt",
+    "report/compose.py",
+    "results/full/raw.jsonl.gz",
+    "results/full/summary.csv",
+    "results/full/paired.csv",
+    "results/validation/raw.jsonl.gz",
+    "results/validation/diagnostics.csv",
+    "report/学号待填写+姓名待填写+实践作业.docx",
+    "report/学号待填写+姓名待填写+实践作业.pdf",
+    "data/eil51.tsp",
+    "data/eil51.tsp.gz",
+    "data/eil51.opt.tour",
+    "data/eil51.opt.tour.gz",
+    "data/berlin52.tsp",
+    "data/berlin52.tsp.gz",
+    "data/berlin52.opt.tour",
+    "data/berlin52.opt.tour.gz",
+    "data/kroA100.tsp",
+    "data/kroA100.tsp.gz",
+    "data/kroA100.opt.tour",
+    "data/kroA100.opt.tour.gz"
+  ]
+}
