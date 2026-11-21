@@ -58,7 +58,8 @@ class Budget:
     def elapsed(self): return perf_counter()-self.start
 
     def available(self,k=1):
-        return self.evaluations+k<=self.max_evals and (self.seconds is None or self.elapsed<self.seconds)
+        # 首次初始化评价视为原子工作，极短时限也能交付一个已计费合法解。
+        return self.evaluations+k<=self.max_evals and (self.evaluations==0 or self.seconds is None or self.elapsed<self.seconds)
 
     def charge(self,k=1):
         if not self.available(k): raise RuntimeError('预算耗尽')

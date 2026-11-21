@@ -1,0 +1,5 @@
+{
+  "repeats": 20,
+  "eval_budget": 2000,
+  "time_budget": 0.2
+}

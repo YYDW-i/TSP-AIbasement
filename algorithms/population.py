@@ -203,7 +203,7 @@ def ga(instance, seed=0, max_evals=10000, seconds=None, **params):
                       crossover_rate=crossover, diversity="相对历史最优路径的平均边距离")
 
 
-def _ant_route(instance, pheromone, rng, alpha, beta):
+def _ant_route(instance, log_weights, rng):
     n = instance.n
     route = [int(rng.integers(n))]
     remaining = np.ones(n, dtype=bool)
@@ -211,24 +211,27 @@ def _ant_route(instance, pheromone, rng, alpha, beta):
     entropies = []
     for _ in range(n - 1):
         options = np.flatnonzero(remaining)
-        # 对数域抽样避免 beta 较大、重复坐标或信息素很小时溢出。
-        log_weights = (alpha * np.log(np.maximum(pheromone[route[-1], options], 1e-300))
-                       - beta * np.log(np.maximum(instance.dist[route[-1], options], 1e-12)))
-        weights = np.exp(log_weights - np.max(log_weights))
-        probabilities = weights / weights.sum()
+        # 每代吸引度固定，只抽取当前未访问城市；对数域平移避免数值溢出。
+        selected = log_weights[route[-1], options]
+        weights = np.exp(selected - np.max(selected))
+        cumulative = np.cumsum(weights)
+        probabilities = weights / cumulative[-1]
         if len(options) > 1:
             positive = probabilities[probabilities > 0]
             entropies.append(float(-np.sum(positive * np.log(positive)) / np.log(len(options))))
-        city = int(rng.choice(options, p=probabilities))
+        # 逆CDF和加权choice同分布；固定种子在本实现内部可重复。
+        index = int(np.searchsorted(cumulative, rng.random() * cumulative[-1], side="right"))
+        city = int(options[min(index, len(options) - 1)])
         route.append(city)
         remaining[city] = False
     return route, float(np.mean(entropies)) if entropies else 0.0
 
 
 def _deposit(pheromone, route, amount):
-    for a, b in zip(route, route[1:] + route[:1]):
-        pheromone[a, b] += amount
-        pheromone[b, a] += amount
+    cities = np.asarray(route)
+    following = np.roll(cities, -1)
+    np.add.at(pheromone, (cities, following), amount)
+    np.add.at(pheromone, (following, cities), amount)
 
 
 def as_aco(instance, seed=0, max_evals=10000, seconds=None, **params):
@@ -256,12 +259,16 @@ def as_aco(instance, seed=0, max_evals=10000, seconds=None, **params):
     np.fill_diagonal(pheromone, 0.)
     run.log(0, entropy=1.0)
     tau_min = tau_max = None
+    log_heuristic = -beta * np.log(np.maximum(instance.dist, 1e-12))
     for iteration in range(1, iterations + 1):
+        if not run.budget.available():
+            break
+        log_weights = alpha * np.log(np.maximum(pheromone, 1e-300)) + log_heuristic
         tours, lengths, entropies = [], [], []
         for _ in range(ants):
             if not run.budget.available():
                 break
-            route, entropy = _ant_route(instance, pheromone, run.rng, alpha, beta)
+            route, entropy = _ant_route(instance, log_weights, run.rng)
             candidate = run.evaluate(route)
             if candidate is None:
                 break
@@ -285,6 +292,7 @@ def as_aco(instance, seed=0, max_evals=10000, seconds=None, **params):
     off_diagonal = pheromone[~np.eye(instance.n, dtype=bool)]
     return run.result(algorithm=variant, variant=variant, ants=ants, iterations=iterations,
                       alpha=alpha, beta=beta, rho=rho, q=q, tau0=tau0,
+                      tau_min_ratio=ratio,
                       tau_min=tau_min, tau_max=tau_max,
                       pheromone_min=float(off_diagonal.min()),
                       pheromone_max=float(off_diagonal.max()),

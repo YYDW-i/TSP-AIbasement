@@ -115,6 +115,26 @@ def test_ant_system_all_ants_and_mmas_best_only_have_distinct_updates():
         assert all(0 <= row["entropy"] <= 1 + 1e-12 for row in result.history)
 
 
+def test_ant_transition_probabilities_and_entropy_match_weights():
+    from algorithms.population import _ant_route
+    from core.model import Instance
+
+    instance = Instance("choice", [[0, 0], [1, 0], [0, 1]])
+    log_weights = np.zeros((3, 3))
+    log_weights[0, 1] = math.log(3)
+    rng = np.random.default_rng(82)
+    second_city = []
+    expected_entropy = -(0.75 * math.log(0.75) + 0.25 * math.log(0.25)) / math.log(2)
+    for _ in range(6000):
+        route, entropy = _ant_route(instance, log_weights, rng)
+        assert sorted(route) == [0, 1, 2]
+        if route[0] == 0:
+            second_city.append(route[1])
+            assert entropy == pytest.approx(expected_entropy)
+    # 0出发后权重3:1，即P(选1)=.75；统计容差远高于固定种子的采样误差。
+    assert np.mean(np.asarray(second_city) == 1) == pytest.approx(.75, abs=.04)
+
+
 @pytest.mark.parametrize("solver_name,params", [
     ("ga", {"population": 2, "generations": 0}),
     ("as_aco", {"ants": 2, "iterations": 0}),

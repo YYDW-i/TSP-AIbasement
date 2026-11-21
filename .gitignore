@@ -6,3 +6,4 @@ tmp/
 *.tmp
 frontier/vendor/
 frontier/checkpoints/
+results/*/raw.jsonl
