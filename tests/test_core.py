@@ -52,3 +52,17 @@ def test_local_search_and_sa():
     assert valid_route(route,4) and tour_length(x.dist,route)==4
     for r in [nearest_neighbor(x),simulated_annealing(x,max_evals=40)]:
         assert valid_route(r.route,4) and r.evaluations<=40
+
+
+@pytest.mark.parametrize('solver_name',['sa','2opt'])
+def test_deadline_expiring_between_check_and_charge(monkeypatch,solver_name):
+    from itertools import count
+    import core.model as model
+    from algorithms.baselines import simulated_annealing,two_opt
+    ticks=count()
+    monkeypatch.setattr(model,'perf_counter',lambda:next(ticks)*.001)
+    instance=model.Instance('x',np.random.default_rng(14).random((20,2)))
+    solve=simulated_annealing if solver_name=='sa' else two_opt
+    result=solve(instance,max_evals=100,seconds=.006)
+    assert model.valid_route(result.route,20)
+    assert result.evaluations<=100

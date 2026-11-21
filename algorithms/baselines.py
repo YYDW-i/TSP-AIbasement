@@ -27,7 +27,8 @@ def two_opt_route(instance,route,budget):
         for i in range(1,n-1):
             for j in range(i+1,n):
                 if not budget.available(): return route
-                budget.charge()
+                try: budget.charge()
+                except RuntimeError: return route
                 a,c=route[i-1],route[j]; bb,dd=route[i],route[(j+1)%n]
                 delta=d[a,c]+d[bb,dd]-d[a,bb]-d[c,dd]
                 if delta < -1e-10:
@@ -50,7 +51,9 @@ def simulated_annealing(instance,seed=0,max_evals=10000,seconds=None,temperature
     scale=max(float(instance.dist.mean()),1e-12); temp=temperature*scale; history=[]; step=0
     while b.available():
         i,j=sorted(rng.choice(instance.n,2,replace=False)); candidate=route[:]
-        candidate[i:j+1]=reversed(candidate[i:j+1]); value=b.evaluate(candidate)
+        candidate[i:j+1]=reversed(candidate[i:j+1])
+        try: value=b.evaluate(candidate)
+        except RuntimeError: break
         if value<current or rng.random()<math.exp(min(0,(current-value)/max(temp,1e-15))):
             route,current=candidate,value
         if current<best: best,best_route=current,route[:]
