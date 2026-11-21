@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-21T08:07:22.397651+00:00",
+  "scope": "Local user-supplied course PDFs under docs/*.pdf; PDF pages are 1-based, not slide/printed numbers.",
+  "extraction": "pypdf 6.21.4 PdfReader page.extract_text(), page-by-page; SHA256 streamed in 1 MiB blocks. PyMuPDF was unavailable and was not used.",
+  "materials": [
+    {
+      "path": "docs/1.Introduction2026.pdf",
+      "size_bytes": 213468184,
+      "sha256": "b57503605499ee9d8f540b2af7c91c0f5132d42aa56346aa09c4a66912610473",
+      "pdf_pages": 65,
+      "text_characters": 16448,
+      "textless_pdf_pages": [
+        17,
+        62,
+        63
+      ],
+      "keyword_pages": {
+        "tsp": [],
+        "search": [
+          3,
+          44,
+          45,
+          48,
+          49,
+          59
+        ],
+        "hopfield": [
+          38
+        ],
+        "ga": [
+          9,
+          30,
+          46,
+          48,
+          49,
+          50,
+          52,
+          59
+        ],
+        "aco": [
+          56,
+          59
+        ],
+        "pso": [
+          56,
+          59
+        ],
+        "rl": [
+          35,
+          58,
+          59
+        ],
+        "optimization": [
+          55,
+          56,
+          59
+        ]
+      },
+      "visually_reviewed_pdf_pages": [
+        {
+          "pdf_page": 17,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "Image-only conceptual quotation; no algorithm or assignment requirement."
+        },
+        {
+          "pdf_page": 62,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "Image-only assignment one: review paper; options and independent-completion requirement."
+        },
+        {
+          "pdf_page": 63,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "Image-only assignment two: practical experiment; matches user-provided teacher screenshot."
+        }
+      ],
+      "pdf_page_labels_are_default_1_based": true,
+      "pdf_page_label_first": "1",
+      "pdf_page_label_last": "65"
+    },
+    {
+      "path": "docs/2.Machine Learning -2026.pdf",
+      "size_bytes": 3790367,
+      "sha256": "f092f871ccafea06d5125128988dae4d5315f67cecd75d864e77b7e742d9aaa3",
+      "pdf_pages": 137,
+      "text_characters": 35252,
+      "textless_pdf_pages": [],
+      "keyword_pages": {
+        "tsp": [],
+        "search": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          69,
+          70,
+          88
+        ],
+        "hopfield": [],
+        "ga": [],
+        "aco": [],
+        "pso": [],
+        "rl": [
+          12
+        ],
+        "optimization": [
+          12,
+          21
+        ]
+      },
+      "visually_reviewed_pdf_pages": [],
+      "pdf_page_labels_are_default_1_based": true,
+      "pdf_page_label_first": "1",
+      "pdf_page_label_last": "137"
+    },
+    {
+      "path": "docs/3.Artificial Neural Network2026.pdf",
+      "size_bytes": 5658897,
+      "sha256": "87fd6bfb272b9f0555f1f307c3bbd5c5fd487f402475ecd6019909c0ed31623c",
+      "pdf_pages": 126,
+      "text_characters": 31110,
+      "textless_pdf_pages": [],
+      "keyword_pages": {
+        "tsp": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          91
+        ],
+        "search": [
+          45,
+          61,
+          119,
+          124
+        ],
+        "hopfield": [
+          5,
+          52,
+          54,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          78,
+          79,
+          83,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91
+        ],
+        "ga": [],
+        "aco": [],
+        "pso": [],
+        "rl": [],
+        "optimization": [
+          35,
+          63,
+          83
+        ]
+      },
+      "visually_reviewed_pdf_pages": [
+        {
+          "pdf_page": 89,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "TSP energy formula: distance objective, row/column mutual exclusions and total activation constraint; differs from continuous implementation."
+        }
+      ],
+      "pdf_page_labels_are_default_1_based": true,
+      "pdf_page_label_first": "1",
+      "pdf_page_label_last": "126"
+    },
+    {
+      "path": "docs/4. Search and Problem Solving2026.pdf",
+      "size_bytes": 2375680,
+      "sha256": "1dd1b014d3fcd418accfb24133232dde4194bd6bb5a44cab99c41465cd8c9c28",
+      "pdf_pages": 115,
+      "text_characters": 28059,
+      "textless_pdf_pages": [],
+      "keyword_pages": {
+        "tsp": [],
+        "search": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          99,
+          101,
+          102,
+          110,
+          111,
+          112,
+          115
+        ],
+        "hopfield": [],
+        "ga": [
+          7
+        ],
+        "aco": [],
+        "pso": [],
+        "rl": [
+          104
+        ],
+        "optimization": [
+          59,
+          106,
+          108,
+          109
+        ]
+      },
+      "visually_reviewed_pdf_pages": [],
+      "pdf_page_labels_are_default_1_based": true,
+      "pdf_page_label_first": "1",
+      "pdf_page_label_last": "115"
+    },
+    {
+      "path": "docs/5.Evolutionary Computation 2026.pdf",
+      "size_bytes": 2560703,
+      "sha256": "40a639948227ff8637b6fd1351ae0897272a5e8e5158696476698ab79d678577",
+      "pdf_pages": 93,
+      "text_characters": 23840,
+      "textless_pdf_pages": [],
+      "keyword_pages": {
+        "tsp": [
+          3,
+          76
+        ],
+        "search": [
+          2,
+          5,
+          6,
+          7,
+          18,
+          42,
+          46,
+          55,
+          74,
+          80
+        ],
+        "hopfield": [
+          22,
+          25
+        ],
+        "ga": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          26,
+          41,
+          42,
+          43,
+          44,
+          45,
+          47,
+          48,
+          51,
+          55,
+          57,
+          58,
+          61,
+          67,
+          68,
+          69,
+          71,
+          72,
+          77,
+          86,
+          91,
+          92,
+          93
+        ],
+        "aco": [],
+        "pso": [],
+        "rl": [],
+        "optimization": [
+          2,
+          18,
+          46,
+          65,
+          74,
+          77,
+          78,
+          86,
+          91
+        ]
+      },
+      "visually_reviewed_pdf_pages": [
+        {
+          "pdf_page": 61,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "Eight-queens genetic-operator illustration: swap mutation and single-point crossover; project OX is an adaptation."
+        }
+      ],
+      "pdf_page_labels_are_default_1_based": true,
+      "pdf_page_label_first": "1",
+      "pdf_page_label_last": "93"
+    },
+    {
+      "path": "docs/6. Swarm Intelligence2026.pdf",
+      "size_bytes": 3971957,
+      "sha256": "0e9e0ca7c75b7e4f0c4e9b34d977a8b68fe5b8d64bcc8ae25af665dcd98738d4",
+      "pdf_pages": 55,
+      "text_characters": 19500,
+      "textless_pdf_pages": [],
+      "keyword_pages": {
+        "tsp": [
+          28,
+          32,
+          34,
+          35
+        ],
+        "search": [
+          2,
+          24,
+          27,
+          30,
+          32
+        ],
+        "hopfield": [],
+        "ga": [],
+        "aco": [
+          2,
+          13,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          37,
+          38,
+          40,
+          41
+        ],
+        "pso": [
+          2,
+          24,
+          42,
+          43,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "rl": [],
+        "optimization": [
+          2,
+          24,
+          25,
+          30,
+          31,
+          36,
+          42,
+          47,
+          54
+        ]
+      },
+      "visually_reviewed_pdf_pages": [
+        {
+          "pdf_page": 32,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "AS legal-next-city probability using pheromone and heuristic factors."
+        },
+        {
+          "pdf_page": 33,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "AS evaporation and all-ant deposit formula; rho denotes evaporation rate."
+        },
+        {
+          "pdf_page": 40,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "MMAS best-ant deposit and bounds; embedded flow diagram uses a different rho convention."
+        },
+        {
+          "pdf_page": 49,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "Continuous global PSO velocity and position formulas."
+        }
+      ],
+      "pdf_page_labels_are_default_1_based": true,
+      "pdf_page_label_first": "1",
+      "pdf_page_label_last": "55"
+    },
+    {
+      "path": "docs/7.Nouvelle AI2026.pdf",
+      "size_bytes": 1983938,
+      "sha256": "125d5d907136ff0dc7a748470e8315556a000db1bf8b5ed1baa0f0765669f9ac",
+      "pdf_pages": 61,
+      "text_characters": 14572,
+      "textless_pdf_pages": [],
+      "keyword_pages": {
+        "tsp": [],
+        "search": [
+          22,
+          28,
+          42,
+          43
+        ],
+        "hopfield": [],
+        "ga": [],
+        "aco": [],
+        "pso": [],
+        "rl": [
+          5,
+          15,
+          17,
+          19,
+          25,
+          26,
+          27,
+          28,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          46,
+          47,
+          49,
+          50,
+          51,
+          55,
+          56,
+          61
+        ],
+        "optimization": [
+          46,
+          47
+        ]
+      },
+      "visually_reviewed_pdf_pages": [
+        {
+          "pdf_page": 32,
+          "method": "Selected-page Poppler pdftoppm PNG; visually inspected",
+          "note": "Simplified tabular Q target replacement formula; project additionally smooths with alpha."
+        }
+      ],
+      "pdf_page_labels_are_default_1_based": true,
+      "pdf_page_label_first": "1",
+      "pdf_page_label_last": "61"
+    }
+  ],
+  "page_number_convention": "All keyword_pages and visually_reviewed_pdf_pages are 1-based PDF page indices. Selected visible slide numbers match these indices; printed dates may be older than file names.",
+  "total_materials": 7,
+  "total_size_bytes": 233809726,
+  "total_pdf_pages": 652,
+  "text_extraction_limits": "Text is a locating aid, not OCR of embedded images or proof of exhaustive absence. Three textless pages in Lecture 1 were visually checked. No complete large-PDF rendering was performed.",
+  "temporary_artifacts": "tmp/course-text/ (ignored by existing .gitignore; not a deliverable)",
+  "teacher_requirements_evidence": {
+    "canonical_pdf": "docs/1.Introduction2026.pdf",
+    "pdf_page": 63,
+    "text_layer_empty": true,
+    "visually_verified": true,
+    "submission_format": "PDF",
+    "filename_pattern": "学号+姓名+实践作业",
+    "submission_channel": "乐学系统",
+    "deadline_local": "2026-12-31 23:59:00",
+    "timezone": "Asia/Shanghai",
+    "deadline_wording": "before the displayed 2026-12-31 23:59 deadline",
+    "requirements_paraphrase": [
+      "Define and explain one application problem.",
+      "Use course-related AI approach, core model, and optimization or learning algorithms.",
+      "Explain reasonableness and scientific basis of the proposed solution.",
+      "Report real experiments and analyze phenomena, causes, parameters, optimization comparisons, and future improvements."
+    ],
+    "separate_assignment_note": "PDF page 62 describes the alternative review-paper assignment, including the 3000-word and recent-year review requirements; those do not appear as requirements for assignment two on page 63.",
+    "matching_user_screenshot": {
+      "filename": "屏幕截图 2026-11-20 192730.png",
+      "size_bytes": 307973,
+      "sha256": "0159f37d796809faa5a132880d1eb7e99d97edadb50d222c7990b699cb63ff4d",
+      "copied_to_repository": false
+    }
+  },
+  "course_coverage": {
+    "clearly_taught": [
+      "State-space representation and A* with admissibility",
+      "Hopfield discrete/continuous concepts, energy, and TSP city-position constraints",
+      "Evolutionary algorithms and genetic algorithms",
+      "Ant System and MMAS concepts",
+      "Continuous particle swarm optimization",
+      "MDP and tabular Q-learning"
+    ],
+    "project_adaptations": [
+      "TSP visited-mask state and MST heuristic",
+      "Specific continuous Hopfield energy/dynamics/repair",
+      "TSP order crossover; swap mutation matches the type in the course example",
+      "Fixed global-best MMAS update and chosen bounds",
+      "Random-key PSO TSP decoding",
+      "Finite episodic TSP Q state/reward/action masking and gamma=1"
+    ],
+    "not_located_as_directly_taught_in_this_review": [
+      "Held-Karp dynamic programming",
+      "2-opt",
+      "DEITSP diffusion-based neural TSP solver"
+    ],
+    "named_in_overview_but_implementation_not_located": [
+      {
+        "topic": "Simulated annealing",
+        "path": "docs/4. Search and Problem Solving2026.pdf",
+        "pdf_page": 7,
+        "note": "Named in stochastic-search taxonomy; no temperature/acceptance/TSP implementation details located by this review."
+      }
+    ],
+    "keyword_false_positive_notes": [
+      "3-nearest-neighbor in Lecture 3 is a classification comparison, not a TSP nearest-neighbor construction.",
+      "Diffusion of Gradient in Lecture 3 is vanishing-gradient terminology, not the DEITSP diffusion model."
+    ]
+  },
+  "project_evidence_snapshot": {
+    "algorithms/exact.py": {
+      "size_bytes": 3351,
+      "sha256": "cc16d85956dd2f3fb4f602d27c382c6c743e1db05ead0d475168aded0d15b17b"
+    },
+    "algorithms/neural.py": {
+      "size_bytes": 16539,
+      "sha256": "19b13881db97b6772bd0597fb5235a0fad0969c4761348a17297281cb21781e5"
+    },
+    "algorithms/population.py": {
+      "size_bytes": 17003,
+      "sha256": "d08cc7e4c2a41d50c638e5493a813bb042080945cd1601c328a2441d182b5df6"
+    },
+    "improved/hybrids.py": {
+      "size_bytes": 1155,
+      "sha256": "a64d29c8a10ff1ac05ec6785b5d89b6b0d1bb34e87cd0d4c8ccd9db4a16830d4"
+    },
+    "experiments/run.py": {
+      "size_bytes": 10260,
+      "sha256": "bdb30cf2b0e5b125de4ee95c522646ab6bc9d9d31b6cc07fe8df3568cd8ef2ca"
+    },
+    "results/full/summary.csv": {
+      "size_bytes": 27695,
+      "sha256": "adbcb673d1a0d0ea2e26a60432bae37b9e64f654ec32058329dc4c93849b2452"
+    },
+    "results/full/paired.csv": {
+      "size_bytes": 12740,
+      "sha256": "2ede1d9349be30421150a257315dbaa598b9cacc204d0b7669542d625b23e183"
+    },
+    "results/full/raw.jsonl.gz": {
+      "size_bytes": 17044972,
+      "sha256": "eed0125419573937e0d8ef8d44ad558f6b78044ca1b9edadde3219cf2eec4bf2"
+    },
+    "results/validation/summary.csv": {
+      "size_bytes": 659,
+      "sha256": "ef481ce011b28cf2176b5f277f50e7eb2842bce6544d22cb8c964ea7ae1d0a54"
+    }
+  }
+}
