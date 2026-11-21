@@ -1,0 +1,8 @@
+* text=auto
+# 下载证据必须逐字节保留，Windows checkout 不能改换行后破坏 SHA256。
+data/** -text
+frontier/evidence/** -text
+*.png binary
+*.pdf binary
+*.docx binary
+*.gz binary
