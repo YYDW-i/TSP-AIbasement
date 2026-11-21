@@ -19,4 +19,6 @@
 - 4步/16步60配对路线一致，首张热图决定输出，更多计算未换来质量；后处理模型与AS间校正p=.156，不夸大显著性。
 - 方法表示、能量可行性、局搜成本及有限学习都有明确的课程联系和结论边界。
 
-当前验收细节见 `交付与局限.md`、`revision-scientific-review.md` 与 `results/final-audit.json`。初版记录保留在 `history/progress-v1.md`。最终Git同步以本轮收尾提交与远端核验为准。
+当前验收细节见 `交付与局限.md`、`revision-scientific-review.md` 与 `results/final-audit.json`。初版记录保留在 `history/progress-v1.md`。
+
+交付提交 `96df7891d89ce08b8cd4391eb766520317da09e3` 已成功推送origin/main，并通过git ls-remote核对一致。103个数据、证据、结果、图表和报告文件的Git blob与本地逐字节相同，SHA256记录见 `results/git-delivery-check-v2.json`。该校验记录与本条实施日志由中文收尾提交同步，不修改已验收PDF。
