@@ -1,0 +1,14 @@
+{
+  "start_utc": "2026-11-21T02:07:09Z",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu_count": 16,
+  "numpy": "2.5.5",
+  "git_commit": "63ff428a93c5048d0e89cb4eb6352fa50f9d7952",
+  "source_hash": "a5da1c26daf517f6c347fe9ce22448fcf8c14775ae046f412f70131bcdfe769e",
+  "mode": "full",
+  "config": null,
+  "jobs": 2664,
+  "budget_unit": "完整路径评价和2-opt增量候选各计1；不等同FLOP；初始路径/局部搜索均计时",
+  "timing": "同一进程串行执行，不并行跑计时实验；time截止允许一个原子操作收尾"
+}

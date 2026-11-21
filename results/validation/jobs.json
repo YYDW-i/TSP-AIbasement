@@ -1,0 +1,502 @@
+[
+  {
+    "job_id": 0,
+    "algorithm": "GA_E",
+    "seed": 0,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 1,
+    "algorithm": "GA_EL",
+    "seed": 0,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 2,
+    "algorithm": "AS_L",
+    "seed": 0,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 3,
+    "algorithm": "MMAS_L",
+    "seed": 0,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 4,
+    "algorithm": "GA_E",
+    "seed": 1,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 5,
+    "algorithm": "GA_EL",
+    "seed": 1,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 6,
+    "algorithm": "AS_L",
+    "seed": 1,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 7,
+    "algorithm": "MMAS_L",
+    "seed": 1,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 8,
+    "algorithm": "GA_E",
+    "seed": 2,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 9,
+    "algorithm": "GA_EL",
+    "seed": 2,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 10,
+    "algorithm": "AS_L",
+    "seed": 2,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 11,
+    "algorithm": "MMAS_L",
+    "seed": 2,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 12,
+    "algorithm": "GA_E",
+    "seed": 3,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 13,
+    "algorithm": "GA_EL",
+    "seed": 3,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 14,
+    "algorithm": "AS_L",
+    "seed": 3,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 15,
+    "algorithm": "MMAS_L",
+    "seed": 3,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 16,
+    "algorithm": "GA_E",
+    "seed": 4,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 17,
+    "algorithm": "GA_EL",
+    "seed": 4,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 18,
+    "algorithm": "AS_L",
+    "seed": 4,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 19,
+    "algorithm": "MMAS_L",
+    "seed": 4,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 20,
+    "algorithm": "GA_E",
+    "seed": 5,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 21,
+    "algorithm": "GA_EL",
+    "seed": 5,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 22,
+    "algorithm": "AS_L",
+    "seed": 5,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 23,
+    "algorithm": "MMAS_L",
+    "seed": 5,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 24,
+    "algorithm": "GA_E",
+    "seed": 6,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 25,
+    "algorithm": "GA_EL",
+    "seed": 6,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 26,
+    "algorithm": "AS_L",
+    "seed": 6,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 27,
+    "algorithm": "MMAS_L",
+    "seed": 6,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 28,
+    "algorithm": "GA_E",
+    "seed": 7,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 29,
+    "algorithm": "GA_EL",
+    "seed": 7,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 30,
+    "algorithm": "AS_L",
+    "seed": 7,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 31,
+    "algorithm": "MMAS_L",
+    "seed": 7,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 32,
+    "algorithm": "GA_E",
+    "seed": 8,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 33,
+    "algorithm": "GA_EL",
+    "seed": 8,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 34,
+    "algorithm": "AS_L",
+    "seed": 8,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 35,
+    "algorithm": "MMAS_L",
+    "seed": 8,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 36,
+    "algorithm": "GA_E",
+    "seed": 9,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 37,
+    "algorithm": "GA_EL",
+    "seed": 9,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 38,
+    "algorithm": "AS_L",
+    "seed": 9,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  },
+  {
+    "job_id": 39,
+    "algorithm": "MMAS_L",
+    "seed": 9,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 20000,
+    "seconds": null,
+    "instance": "test100",
+    "group": "mechanism_validation"
+  }
+]

@@ -1,0 +1,1138 @@
+[
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "NN",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "2opt",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "SA",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "SA",
+    "seed": 1,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "SA",
+    "seed": 0,
+    "params": {},
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "SA",
+    "seed": 1,
+    "params": {},
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "GA",
+    "seed": 0,
+    "params": {
+      "elitism": 0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "GA",
+    "seed": 1,
+    "params": {
+      "elitism": 0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "GA",
+    "seed": 0,
+    "params": {
+      "elitism": 0
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "GA",
+    "seed": 1,
+    "params": {
+      "elitism": 0
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "GA_E",
+    "seed": 0,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "GA_E",
+    "seed": 1,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "GA_E",
+    "seed": 0,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "GA_E",
+    "seed": 1,
+    "params": {
+      "elitism": 2
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "GA_L",
+    "seed": 0,
+    "params": {
+      "elitism": 0,
+      "local_search": true
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "GA_L",
+    "seed": 1,
+    "params": {
+      "elitism": 0,
+      "local_search": true
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "GA_L",
+    "seed": 0,
+    "params": {
+      "elitism": 0,
+      "local_search": true
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "GA_L",
+    "seed": 1,
+    "params": {
+      "elitism": 0,
+      "local_search": true
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "GA_EL",
+    "seed": 0,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "GA_EL",
+    "seed": 1,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "GA_EL",
+    "seed": 0,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "GA_EL",
+    "seed": 1,
+    "params": {
+      "elitism": 2,
+      "local_search": true
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "AS",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "AS",
+    "seed": 1,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "AS",
+    "seed": 0,
+    "params": {},
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "AS",
+    "seed": 1,
+    "params": {},
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "MMAS",
+    "seed": 0,
+    "params": {
+      "variant": "MMAS"
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "MMAS",
+    "seed": 1,
+    "params": {
+      "variant": "MMAS"
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "MMAS",
+    "seed": 0,
+    "params": {
+      "variant": "MMAS"
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "MMAS",
+    "seed": 1,
+    "params": {
+      "variant": "MMAS"
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "AS_L",
+    "seed": 0,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "AS_L",
+    "seed": 1,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "AS_L",
+    "seed": 0,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "AS_L",
+    "seed": 1,
+    "params": {
+      "local_search": true
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "MMAS_L",
+    "seed": 0,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "MMAS_L",
+    "seed": 1,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "MMAS_L",
+    "seed": 0,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "MMAS_L",
+    "seed": 1,
+    "params": {
+      "variant": "MMAS",
+      "local_search": true
+    },
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "PSO",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_eval",
+    "instance": "test20",
+    "algorithm": "PSO",
+    "seed": 1,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "PSO",
+    "seed": 0,
+    "params": {},
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "main_time",
+    "instance": "test20",
+    "algorithm": "PSO",
+    "seed": 1,
+    "params": {},
+    "max_evals": 1000000,
+    "seconds": 0.04
+  },
+  {
+    "group": "exact",
+    "instance": "test6",
+    "algorithm": "HK",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test6",
+    "algorithm": "A0",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test6",
+    "algorithm": "AMST",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test8",
+    "algorithm": "HK",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test8",
+    "algorithm": "A0",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test8",
+    "algorithm": "AMST",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test10",
+    "algorithm": "HK",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test10",
+    "algorithm": "A0",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test10",
+    "algorithm": "AMST",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test12",
+    "algorithm": "HK",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test12",
+    "algorithm": "A0",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "exact",
+    "instance": "test12",
+    "algorithm": "AMST",
+    "seed": 0,
+    "params": {},
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test6",
+    "algorithm": "Hopfield",
+    "seed": 0,
+    "params": {
+      "steps": 1200,
+      "penalty": 4.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test6",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.999
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test6",
+    "algorithm": "Hopfield",
+    "seed": 1,
+    "params": {
+      "steps": 1200,
+      "penalty": 4.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test6",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.999
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test8",
+    "algorithm": "Hopfield",
+    "seed": 0,
+    "params": {
+      "steps": 1200,
+      "penalty": 4.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test8",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.999
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test8",
+    "algorithm": "Hopfield",
+    "seed": 1,
+    "params": {
+      "steps": 1200,
+      "penalty": 4.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test8",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.999
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test10",
+    "algorithm": "Hopfield",
+    "seed": 0,
+    "params": {
+      "steps": 1200,
+      "penalty": 4.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test10",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.999
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test10",
+    "algorithm": "Hopfield",
+    "seed": 1,
+    "params": {
+      "steps": 1200,
+      "penalty": 4.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "neural",
+    "instance": "test10",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.999
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "GA",
+    "seed": 0,
+    "params": {
+      "elitism": 2,
+      "mutation_rate": 0.05
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "GA",
+    "seed": 1,
+    "params": {
+      "elitism": 2,
+      "mutation_rate": 0.05
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "GA",
+    "seed": 0,
+    "params": {
+      "elitism": 2,
+      "mutation_rate": 0.2
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "GA",
+    "seed": 1,
+    "params": {
+      "elitism": 2,
+      "mutation_rate": 0.2
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "GA",
+    "seed": 0,
+    "params": {
+      "elitism": 2,
+      "mutation_rate": 0.6
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "GA",
+    "seed": 1,
+    "params": {
+      "elitism": 2,
+      "mutation_rate": 0.6
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "AS",
+    "seed": 0,
+    "params": {
+      "rho": 0.1
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "AS",
+    "seed": 1,
+    "params": {
+      "rho": 0.1
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "AS",
+    "seed": 0,
+    "params": {
+      "rho": 0.5
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "AS",
+    "seed": 1,
+    "params": {
+      "rho": 0.5
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "AS",
+    "seed": 0,
+    "params": {
+      "rho": 0.8
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "AS",
+    "seed": 1,
+    "params": {
+      "rho": 0.8
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "PSO",
+    "seed": 0,
+    "params": {
+      "inertia": 0.3
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "PSO",
+    "seed": 1,
+    "params": {
+      "inertia": 0.3
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "PSO",
+    "seed": 0,
+    "params": {
+      "inertia": 0.7
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "PSO",
+    "seed": 1,
+    "params": {
+      "inertia": 0.7
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "PSO",
+    "seed": 0,
+    "params": {
+      "inertia": 0.95
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune50",
+    "algorithm": "PSO",
+    "seed": 1,
+    "params": {
+      "inertia": 0.95
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Hopfield",
+    "seed": 0,
+    "params": {
+      "steps": 1200,
+      "binary_weight": 4.0,
+      "penalty": 0.5
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Hopfield",
+    "seed": 1,
+    "params": {
+      "steps": 1200,
+      "binary_weight": 4.0,
+      "penalty": 0.5
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Hopfield",
+    "seed": 0,
+    "params": {
+      "steps": 1200,
+      "binary_weight": 4.0,
+      "penalty": 2.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Hopfield",
+    "seed": 1,
+    "params": {
+      "steps": 1200,
+      "binary_weight": 4.0,
+      "penalty": 2.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Hopfield",
+    "seed": 0,
+    "params": {
+      "steps": 1200,
+      "binary_weight": 4.0,
+      "penalty": 8.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Hopfield",
+    "seed": 1,
+    "params": {
+      "steps": 1200,
+      "binary_weight": 4.0,
+      "penalty": 8.0
+    },
+    "max_evals": 300,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.05
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.05
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.7
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.7
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.99
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.99
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.999
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 0.999
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 0,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 1.0
+    },
+    "max_evals": 201,
+    "seconds": null
+  },
+  {
+    "group": "sensitivity",
+    "instance": "tune8",
+    "algorithm": "Q",
+    "seed": 1,
+    "params": {
+      "episodes": 200,
+      "alpha": 0.2,
+      "decay": 1.0
+    },
+    "max_evals": 201,
+    "seconds": null
+  }
+]

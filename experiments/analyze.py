@@ -130,7 +130,7 @@ def analyze(mode='full'):
         vals=sorted(set(r['params'][key] for r in rs))
         means=[np.mean([r['length'] for r in rs if r['params'][key]==v]) for v in vals]
         std=[np.std([r['length'] for r in rs if r['params'][key]==v],ddof=1) for v in vals]
-        ax.errorbar(vals,means,yerr=std,marker='o',capsize=3); ax.set_xlabel(cn); ax.set_ylabel('路径长度均值与标准差'); ax.set_title(LABEL[alg]+' 独立调参')
+        ax.errorbar(vals,means,yerr=std,marker='o',capsize=3); ax.set_xlabel(cn); ax.set_ylabel('路径长度均值与标准差'); ax.set_title(('遗传精英配置' if alg=='GA' else LABEL[alg])+' 独立调参')
     save(fig,'05_sensitivity')
     # 图6：Hopfield原始合法性与能量，不把repair当神经成功。
     fig,axes=plt.subplots(1,2,figsize=(10,3.4))

@@ -125,7 +125,7 @@ def _setup(document):
 
 
 def _cover(document, content):
-    p = document.add_paragraph(content["title"], "Title")
+    p = document.add_paragraph(content.get("cover_title", content["title"]), "Title")
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Cm(4.2)
     p.paragraph_format.space_after = Pt(24)
@@ -223,6 +223,8 @@ def _table(document, block, text_width_cm):
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.first_line_indent = Pt(0)
             p.paragraph_format.line_spacing = 1.15
+            # 首尾至少保留若干数据行，允许长表自然跨页并重复表头，减少大块空白。
+            p.paragraph_format.keep_with_next = i < 3 or len(rows)-3 <= i < len(rows)
             p.paragraph_format.space_before = p.paragraph_format.space_after = Pt(4)
             for run in p.runs:
                 run.font.size = Pt(10)

@@ -2,6 +2,9 @@
 # 下载证据必须逐字节保留，Windows checkout 不能改换行后破坏 SHA256。
 data/** -text
 frontier/evidence/** -text
+# 生成的统计、审查哈希与报告源也按原字节交付，便于跨系统核对快照。
+results/** -text
+report/** -text
 *.png binary
 *.pdf binary
 *.docx binary

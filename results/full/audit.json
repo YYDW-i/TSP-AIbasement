@@ -1,0 +1,15 @@
+{
+  "total": 2664,
+  "ok": 2664,
+  "failed": 0,
+  "figures": 8,
+  "groups": {
+    "exact": 12,
+    "main_eval": 1212,
+    "main_time": 1200,
+    "neural": 60,
+    "sensitivity": 180
+  },
+  "conditional_inference": "置信区间与配对检验条件于固定实例；不同种子不等于独立问题样本",
+  "failed_jobs": []
+}

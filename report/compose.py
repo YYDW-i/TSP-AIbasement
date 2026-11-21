@@ -34,7 +34,7 @@ def compose():
     ]})
     chapters.append({'title':'第二章 多范式人工智能求解技术方案','sections':[
         {'title':'2.1 统一目标与符号搜索','blocks':[
-            eq('L(π) = Σₜ₌₀ⁿ⁻¹ d(πₜ, π₍ₜ₊₁₎ mod n),    d(i,j) = d(j,i)',1),
+            eq('L(π) = Σₜ₌₀ⁿ⁻² d(πₜ, πₜ₊₁) + d(πₙ₋₁, π₀),    d(i,j) = d(j,i)',1),
             para('排列π包含全部城市，闭环边由统一评价器加入，程序内部不重复存储起点。最近邻每步选择最近未访问城市，提供具有距离先验的确定性基线；二边交换即二段路径反转，以减少边长为接受条件。模拟退火允许按温度相关概率接受变差路径，借助扰动跳出单调改进的限制；这些基础方法用于建立比较坐标，不包装为创新算法[1—2]。'),
             para('Held–Karp以访问集合和终点建立动态规划，保留到达同一状态的最小成本[3]。A*状态为当前位置与已访问集合，优先级为已付成本加剩余下界[4]。生成树下界由未访问城市的最小生成树、当前位置接入边与返回起点边组成；任一完成路线都必须承担这些连接成本，因此下界可采纳。零启发式也使用显式闭环终点，避免遗漏回程距离。两者在六至十二城比较最优性与搜索节点。') ]},
         {'title':'2.2 神经能量与试错学习','blocks':[
@@ -86,6 +86,7 @@ def compose():
         '[12] Reinelt G. TSPLIB95. https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/ （访问日期2026-11-21）.'
     ]
     content=dict(title='旅行商问题的多范式人工智能求解与混合优化实验',subtitle='人工智能基础课程期末实践报告 2026—2027学年第一学期',author='学号：待填写    姓名：待填写',chapters=chapters,references=references)
+    content['cover_title']='旅行商问题的多范式人工智能\n求解与混合优化实验'
     (ROOT/'report/content.json').write_text(json.dumps(content,ensure_ascii=False,indent=2),encoding='utf-8')
     texts=[]; counts={}
     for ch in chapters:
@@ -107,6 +108,7 @@ def results_chapter(stat,runs,pair,good,LABEL,table,fig,para):
     ge_runs=runs('test50','GA_EL'); gt_runs=runs('test50','GA_EL','main_time')
     ge_obj=np.mean([r['metadata']['objective_evaluations'] for r in ge_runs]); ge_ls=np.mean([r['metadata']['local_search_evaluations'] for r in ge_runs])
     gt_obj=np.mean([r['metadata']['objective_evaluations'] for r in gt_runs]); gt_ls=np.mean([r['metadata']['local_search_evaluations'] for r in gt_runs])
+    timed=[r['elapsed'] for r in good if r['group']=='main_time']
     small=[r for r in good if r['group']=='exact']
     h12=next(r for r in small if r['algorithm']=='HK' and r['n']==12); a0=next(r for r in small if r['algorithm']=='A0' and r['n']==12); am=next(r for r in small if r['algorithm']=='AMST' and r['n']==12)
     def rank_std(name):
@@ -134,6 +136,7 @@ def results_chapter(stat,runs,pair,good,LABEL,table,fig,para):
         rs=[r for r in vr if r['algorithm']==alg and r['status']=='ok']
         vrows.append([LABEL[alg],f'{np.mean([r["length"] for r in rs]):.3f}',f'{np.std([r["length"] for r in rs],ddof=1):.3f}',f'{np.mean([r["elapsed"] for r in rs]):.3f}',str(min(max(h['step'] for h in r['history']) for r in rs)),len(rs)])
     vmeans={a:np.mean([r['length'] for r in vr if r['algorithm']==a and r['status']=='ok']) for a in ['GA_E','GA_EL','AS_L','MMAS_L']}
+    vobj={a:np.mean([r['metadata']['objective_evaluations'] for r in vr if r['algorithm']==a and r['status']=='ok']) for a in ['GA_E','GA_EL']}
     g100=trace_steps('test100','GA_EL'); a100=trace_steps('test100','AS_L')
     entropy=[]
     for alg in ['AS','MMAS']:
@@ -158,7 +161,7 @@ def results_chapter(stat,runs,pair,good,LABEL,table,fig,para):
     sections.append({'title':'4.3 收敛与参数的证据','blocks':[
         para(f'图4横轴为已用评价及局部候选次数，纵轴为历次最好长度的种子均值；多样性面板使用相同实例。五十城基础遗传与精英遗传末代边多样性均值分别为{divers[0][1]:.3f}与{divers[1][1]:.3f}。边结构趋同为探索范围收缩提供证据，但精英与非精英的均值差为{pe["mean_delta"]:.3f}，Holm校正p值为{pe["p_holm"]:.3g}，不能仅凭曲线变平断定精英机制导致早熟或已经找到局部最优。'),
         para(f'为检验参数解释，图5采用独立调参实例。遗传变异率从{gm[0][0]:g}到{gm[-1][0]:g}时均值由{gm[0][1]:.3f}变为{gm[-1][1]:.3f}；粒子群惯性从{pi[0][0]:g}到{pi[-1][0]:g}时由{pi[0][1]:.3f}变为{pi[-1][1]:.3f}。随机键排序存在次序不变区间，速度较小可能无法改变排列，较大又可能扰乱已知结构，但本组没有直接测量排序翻转频率，因此该机制仍是解释假设。'),
-        para(f'经典蚁群与最大最小蚁群末代选城熵均值为{entropy[0][1]:.3f}与{entropy[1][1]:.3f}，其五十城配对长度差为{pm["mean_delta"]:.3f}。边界截断维持低信息素边的非零概率，同时最好路径沉积会加强集中，两种作用竞争，不能预设最大最小方法必然更分散。蒸发率{rho[0][0]:g}与{rho[-1][0]:g}的独立均值为{rho[0][1]:.3f}和{rho[-1][1]:.3f}。参数图误差线是标准差，三档十次运行不足以确定通用最佳值，也未用测试组反向挑参。'),fig('02_convergence','图4 五十城收敛过程与种群边多样性'),fig('05_sensitivity','图5 独立调参实例的关键参数敏感性')
+        para(f'经典蚁群与最大最小蚁群末代选城熵均值为{entropy[0][1]:.3f}与{entropy[1][1]:.3f}，其五十城配对长度差为{pm["mean_delta"]:.3f}。边界截断维持低信息素边的非零概率，同时最好路径沉积会加强集中，两种作用竞争，不能预设最大最小方法必然更分散。蒸发率{rho[0][0]:g}与{rho[-1][0]:g}的独立均值为{rho[0][1]:.3f}和{rho[-1][1]:.3f}。参数图误差线是标准差，三档十次运行不足以确定通用最佳值，也未用测试组反向挑参。'),fig('02_convergence','图4 五十城按代或轮记录的收敛过程与种群边多样性'),fig('05_sensitivity','图5 独立调参实例的关键参数敏感性')
     ]})
     pairrows=[]
     for before,after in [('GA','GA_E'),('GA_E','GA_EL'),('AS','MMAS'),('MMAS','MMAS_L')]:
@@ -168,14 +171,16 @@ def results_chapter(stat,runs,pair,good,LABEL,table,fig,para):
         para(f'这一预算竞争可在一百城轨迹中直接验证：混合遗传的最大代数范围为{min(g100)}至{max(g100)}，局搜蚁群的信息素更新步数为{min(a100)}至{max(a100)}。三十个初始个体各需一次完整评价与最多一百次局部候选，完整初始化就可能超过两千次。此时精英保留尚未作用，两个局搜遗传配置相同不能解释成精英无效；蚁群只有一次末尾更新时，也不能把结果归因于更新后的概率学习。'),
         para(f'固定时间组提供不同资源约束。五十城精英遗传均值为{tg["mean"]:.3f}，混合后为{tl["mean"]:.3f}；经典蚁群与混合最大最小蚁群分别为{ta["mean"]:.3f}和{tm["mean"]:.3f}。其中遗传局搜配对变化为{direction(pgt["relative_improvement_pct"])}{abs(pgt["relative_improvement_pct"]):.2f}%。两种预算下结论必须并列阅读：常数规模增量通常较便宜，两类截止制度提供不同的候选数量，评价组则在局搜与群体更新之间直接分配次数。这说明预算定义是结论的一部分，而非可以忽略的实验细节。'),
         para(f'分项计数进一步核对这一解释：五十城混合遗传在评价组平均进行{ge_obj:.1f}次完整路径候选评价和{ge_ls:.1f}次局部候选检查，时间组则为{gt_obj:.1f}次与{gt_ls:.1f}次。局搜并非免费，其代价已经进入两类总量；只是同样一次计数可能读取整条路径或仅四条边。因此两组比较不能相互替代，也不宜用迭代次数统一排行。二边交换配额固定为城市数还偏向先扫描到的边，后续可随机化扫描或采用候选边集，在保持总成本可测的前提下检验扫描顺序的影响。'),
+        para(f'时间组{len(timed)}次实际耗时平均{np.mean(timed):.3f}秒，最大{max(timed):.3f}秒；原子操作收尾及调度会越过截止，所得比较属于软时间上限，不能解释为严格等时。'),
         table('表4 五十城固定评价预算的配对比较', ['配置变化','均值差','95%差值区间','校正p值','秩效应'],pairrows),fig('03_ablation','图6 五十城固定评价与固定时间预算消融'),
         para(f'针对初始化不足，另追加一百城、二万次评价、十个配对种子的验证，表5保留全部结果，未并入预先设计的主组。精英遗传与混合遗传均值为{vmeans["GA_E"]:.3f}与{vmeans["GA_EL"]:.3f}，两组局搜蚁群为{vmeans["AS_L"]:.3f}与{vmeans["MMAS_L"]:.3f}。表中实际最大步数表明机制得以展开，而非只完成种群初始化。该补充排除了“两千预算根本未进入多代”的解释障碍，但一个实例的后验验证仍不能确立普遍因果关系。应进一步调整局搜配额并增加独立实例，识别搜索深度与全局探索的交互。'),
+        para(f'多代展开后混合遗传仍较差，因此初始化不足并非唯一解释。分项记录显示，混合组完整候选平均只有{vobj["GA_EL"]:.0f}个，精英组为{vobj["GA_E"]:.0f}个；局搜继续占据大量计数。增加总预算并没有自动解决探索机会的分配问题，后续应改变局搜频率或只优化少量精英。这个负结果针对当前配额与扫描策略，不能推广为二边交换邻域本身无效。'),
         table('表5 一百城二万次评价的补充验证', ['配置','均值','标准差','平均秒数','步数下限','成功数'],vrows)
     ]})
     sections.append({'title':'4.5 神经与强化学习及失败分析','blocks':[
         para(f'图7将能量与原始合法率分开。固定二值权重后，约束权重为{hv[0]:g}、{hv[1]:g}、{hv[2]:g}时，八城原始合法率分别为{hr[0]:.0f}%、{hr[1]:.0f}%、{hr[2]:.0f}%。能量降低只说明连续系统向其能量的低处移动；约束、二值项与距离项可以互相补偿，不能推出阈值矩阵必为排列，更不能推出路线全局最优。非法输出被修复后的长度可用于工程比较，却同时包含修复规则贡献。若进一步改进，应分别考察约束调度和解码策略，而不是只提高能量曲线的平滑程度。'),
         table('表6 小规模网络原始合法性与Q学习评估', ['城市数','网络原始合法','网络合法或修复误差%','Q策略误差%','训练秒数','评估毫秒'],neural_rows),fig('06_hopfield','图7 八城种子0的能量轨迹与十种子的原始合法率'),
-        para(f'图8左图对种子零按五十回合窗口汇总真实训练回报，右图为训练后贪心评估误差。独立调参中，学习率{qa[0][0]:g}与{qa[-1][0]:g}对应长度{qa[0][1]:.3f}与{qa[-1][1]:.3f}，探索衰减{qd[0][0]:g}与{qd[-1][0]:g}对应{qd[0][1]:.3f}与{qd[-1][1]:.3f}。衰减过快可能使访问不足的状态沿初始值选动作，但训练回报还混入探索动作，不能要求其单调提高。表6区分训练和评估时间，避免将一次极短策略查询与从头搜索的成本混作同一指标。'),
+        para(f'图8左图对种子零按五十回合窗口汇总真实训练回报，右图为训练后贪心评估误差。独立调参中，学习率{qa[0][0]:g}与{qa[-1][0]:g}对应长度{qa[0][1]:.3f}与{qa[-1][1]:.3f}，探索衰减{qd[0][0]:g}与{qd[-1][0]:g}对应{qd[0][1]:.3f}与{qd[-1][1]:.3f}。本组未衰减配置较弱，持续高探索可能分散有限回合的价值更新；尚未测量逐状态动作覆盖，不能将其写成已证实原因。训练回报还混入探索动作，不必单调提高。表6区分训练和评估时间，避免将一次极短策略查询与从头搜索的成本混作同一指标。'),
         para('未达到预期的现象分属不同层次：原始矩阵不合法是模型与解码问题；低预算未启动多代是实验资源限制；运行到截止边界抛异常则是程序错误。首次正式批次曾暴露退火检查预算与实际评价之间的时间竞态，已停止、增加确定性回归测试并从头重跑，原始中断记录仍保存。失败数据不以最优成绩代替，修复后的正式组也不混入旧数据。数据清理只区分运行状态，所有统计均从保存的路径及记录计算。'),fig('07_qlearning','图8 种子0的Q学习训练窗口回报及十种子的策略误差')
     ]})
     return {'title':'第四章 实验结果与科学分析','sections':sections}

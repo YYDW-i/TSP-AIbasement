@@ -1,0 +1,9 @@
+{
+  "analyzed_at_utc": "2026-11-21T02:48:02.918361+00:00",
+  "analysis_sha256": "788965e1377b386ecceb9889f208c6dd00075ac5447f04b3258816c623c24801",
+  "raw_gzip_sha256": "433cbb5db08a3742013076f92aa7103f7936b03f4932f9e92dad1da3e6b91099",
+  "confidence": "t distribution, two-sided 95%, conditional on instance",
+  "paired_family": 12,
+  "correction": "Holm across all main_eval/main_time predefined pairs",
+  "zero_tolerance": 1e-10
+}

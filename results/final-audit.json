@@ -1,0 +1,19 @@
+{
+  "full": {
+    "records": 2664,
+    "all_valid": true,
+    "raw_sha256": "eed0125419573937e0d8ef8d44ad558f6b78044ca1b9edadde3219cf2eec4bf2"
+  },
+  "validation": {
+    "records": 40,
+    "all_valid": true,
+    "raw_sha256": "d509ef3b7188ac962fad43c44623ee34eaea9c5a5db8b2ae871421256df92e27"
+  },
+  "body_han": 5815,
+  "pdf_pages": 14,
+  "figures": 8,
+  "report_sha256": {
+    "学号待填写+姓名待填写+实践作业.docx": "3043c8188b12cf82a464a4cbd4ac5694ad768a6c51c0a5b01c751c7a207cad12",
+    "学号待填写+姓名待填写+实践作业.pdf": "9a77c72fab52ba1450e372c9af192d42fe09586f34fe1bf41f481fab9214ac6b"
+  }
+}
