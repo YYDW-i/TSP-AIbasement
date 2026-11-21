@@ -1,174 +1,125 @@
 {
-  "schema_version": 1,
   "method": "DEITSP",
-  "paper_year": 2025,
-  "paper_venue": "KDD 2025",
-  "verified_at": "2026-11-21T02:06:34.405199+00:00",
-  "paper": {
-    "title": "An Efficient Diffusion-based Non-Autoregressive Solver for Traveling Salesman Problem",
-    "doi": "10.1145/3690624.3709343",
-    "arxiv": "https://arxiv.org/abs/2501.13767",
-    "institution_record": "https://ink.library.smu.edu.sg/sis_research/10543/",
-    "pages": "1469-1480"
+  "status": "inference_completed",
+  "updated_utc": "2026-11-21T08:32:56.674828+00:00",
+  "inference_executed": true,
+  "checkpoint_loaded_strict": true,
+  "training_executed": false,
+  "official_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+  "source_files": {
+    "tsp_net.py": {
+      "git_blob": "f39628e45444708cf415a7a334af1ef2214b27da",
+      "sha256": "78ea8aac5421d9d6cf6e66ed12ea69616d574a11f72e7366c2fe72c9d4efb3c7"
+    },
+    "utils/tsp_diffusion.py": {
+      "git_blob": "cff1875af7cf60a520a9d1ada08063c85fb5df65",
+      "sha256": "012f822ba5bb7a305c1f3af467d7639b25c5e57d7589ce4b3d94482ffd57ae8d"
+    },
+    "utils/tsp_utils.py": {
+      "git_blob": "9224b8d00a1be223fd16cba70f3770507439e5a8",
+      "sha256": "6a2b4f80d76a7718d6b693370637e43b2bdac055403350f4704de486407192bf"
+    }
   },
-  "official_code": {
-    "repository": "https://github.com/DEITSP/DEITSP",
-    "commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
-    "snapshot_is_complete_runnable_checkout": false,
-    "code_license": "MIT",
-    "code_license_evidence": "frontier/evidence/LICENSE",
-    "upstream_blob_hashes_verified": true
-  },
-  "checkpoints": {
-    "official_folder": "https://drive.google.com/drive/folders/1YqensFpeH1Sep0yXS6T-jkL5RPPgc_1s?usp=sharing",
-    "listing_fetched": true,
-    "listing_evidence": "frontier/evidence/checkpoint-folder.html",
-    "files_observed": [
-      {
-        "name": "tsp20.ckpt",
-        "file_id": "1--WS-QuU9N5Sv7DS2slPXmwGFvthiHAq"
-      },
-      {
-        "name": "tsp50.ckpt",
-        "file_id": "1ceNNCEuhR-HlNlxI923lZeFWiCN3qHVQ"
-      },
-      {
-        "name": "tsp100.ckpt",
-        "file_id": "1FNto7l28ab1oembOX8GwGfJMhmW3VP3r"
-      }
-    ],
-    "downloaded": false,
-    "sha256": null,
-    "separate_weight_license_observed": false,
-    "note": "Code MIT license observed; no separate checkpoint license statement observed in folder listing."
-  },
-  "official_test_data": {
-    "tsp20_50_100": "https://github.com/chaitjo/learning-tsp",
-    "small_data_archive": "https://drive.google.com/uc?id=152mpCze-v4d0m9kdsCeVkLdHFkjeDeF5",
-    "tsp200_500_1000": "https://github.com/Spider-scnu/TSP",
-    "large_test_archive": "https://drive.google.com/file/d/10vIDikHjvJ4WjpU3VXrIshhl6iVwohIh/view?usp=sharing",
-    "downloaded": false,
-    "access_note": "Small-data redirect not retrievable by web tool; large-data link returned 404 in web tool. This does not prove permanent unavailability."
-  },
-  "official_dependencies": {
-    "Python": "3.7.16",
-    "Cython": "0.29.33",
-    "numpy": "1.21.6",
-    "pytorch_lightning": "1.7.7",
-    "scipy": "1.7.3",
-    "torch": "1.12.1+cu113",
-    "wandb": "0.13.11",
-    "native_extension": "utils/cython_merge; python setup.py build_ext --inplace"
+  "checkpoint": {
+    "url": "https://drive.google.com/uc?id=1--WS-QuU9N5Sv7DS2slPXmwGFvthiHAq",
+    "filename": "tsp20.ckpt",
+    "bytes": 61138225,
+    "sha256": "77a65b3a38f18c42aa2bf25b3607cd48aa0cff0808ab2f2d2742ca075a2a03fe"
   },
   "environment": {
-    "checked_at": "2026-11-21T02:02:37.910024+00:00",
-    "python": "3.13.3",
-    "executable": "C:\\Users\\dell\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "E:\\人工智能基础\\TSP-AIbasement\\.venv-frontier\\Scripts\\python.exe",
     "platform": "Windows-11-10.0.26200-SP0",
-    "official_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_processors": 16,
+    "device": "cuda",
     "packages": {
-      "torch": {
-        "installed": "2.13.0+cpu",
-        "official": "1.12.1+cu113"
-      },
-      "numpy": {
-        "installed": "2.5.2",
-        "official": "1.21.6"
-      },
-      "scipy": {
-        "installed": null,
-        "official": "1.7.3"
-      },
-      "pytorch_lightning": {
-        "installed": null,
-        "official": "1.7.7"
-      },
-      "Cython": {
-        "installed": null,
-        "official": "0.29.33"
-      },
-      "wandb": {
-        "installed": null,
-        "official": "0.13.11"
-      }
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "torch": "2.5.1+cu121",
+      "torchvision": null
     },
-    "torch_probe": {
-      "returncode": 0,
-      "stdout": "{\"version\": \"2.13.0+cpu\", \"cuda_available\": false, \"cuda_build\": null, \"device_count\": 0, \"cpu_tensor_sum\": 2.0}\n",
-      "stderr": ""
+    "checkpoint": "E:\\人工智能基础\\TSP-AIbasement\\frontier\\checkpoints\\tsp20.ckpt",
+    "checkpoint_sha256": "77a65b3a38f18c42aa2bf25b3607cd48aa0cff0808ab2f2d2742ca075a2a03fe",
+    "official_repo": "E:\\人工智能基础\\TSP-AIbasement\\frontier\\vendor\\DEITSP",
+    "official_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+    "cuda": "12.1",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "timing_scope": "serial per-instance latency; classical CPU and neural GPU are not hardware-equivalent",
+    "source_sha256": {
+      "experiments\\frontier_compare.py": "043d8b075507e84ad45be48ed16d3aea5400507442a87d96443b78834040e3af",
+      "algorithms\\milp_reference.py": "9b78a1d32c6f0ef75787bd9aa5bea54ec793ed0a0ec243201d47ec27c93d3284",
+      "algorithms\\baselines.py": "f60809fd81f40a02cf786c020af112bc5b9c5940d99a9f03473fc4f546f9ecd5",
+      "algorithms\\population.py": "d08cc7e4c2a41d50c638e5493a813bb042080945cd1601c328a2441d182b5df6",
+      "core\\model.py": "03c4d5fec1cc5e7580723ad21bb9420f56d6916b073f915c780b9ff2c08943d2",
+      "frontier\\deitsp.py": "2fb481652d41946d63ed1a38d5c4f38024305e74c332c10cd902563d8f8b688a"
     },
-    "hardware_gpu_probe": {
-      "returncode": 0,
-      "stdout": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB, 610.60\n",
-      "stderr": ""
-    },
-    "tools_on_path": {
-      "conda": null,
-      "cl": null,
-      "gcc": "C:\\Program Files\\mingw64\\bin\\gcc.EXE"
-    },
-    "artifacts": {
-      "checkpoint": {
-        "provided": false,
-        "exists": false
-      },
-      "test_data": {
-        "provided": false,
-        "exists": false
-      }
-    },
-    "repo": null,
-    "blockers": [
-      "Version differs from official setup: torch 2.13.0+cpu != 1.12.1+cu113",
-      "Version differs from official setup: numpy 2.5.2 != 1.21.6",
-      "Missing package: scipy",
-      "Missing package: pytorch_lightning",
-      "Missing package: Cython",
-      "Missing package: wandb",
-      "Python differs from official 3.7.16: 3.13.3",
-      "Required artifact not supplied or missing: checkpoint",
-      "Required artifact not supplied or missing: test_data",
-      "Official runnable source checkout not supplied (--repo)"
-    ],
-    "model_inference_executed": false,
-    "status": "preflight_blocked",
-    "limits": "Version/file checks do not prove import compatibility, extension ABI compatibility, or paper reproduction."
+    "cuda_available": true,
+    "gpu_memory_bytes": 6438780928,
+    "torch_threads": 10
   },
-  "observed_blockers": [
-    "Version differs from official setup: torch 2.13.0+cpu != 1.12.1+cu113",
-    "Version differs from official setup: numpy 2.5.2 != 1.21.6",
-    "Missing package: scipy",
-    "Missing package: pytorch_lightning",
-    "Missing package: Cython",
-    "Missing package: wandb",
-    "Python differs from official 3.7.16: 3.13.3",
-    "Required artifact not supplied or missing: checkpoint",
-    "Required artifact not supplied or missing: test_data",
-    "Official runnable source checkout not supplied (--repo)"
-  ],
-  "compatibility_evidence": {
-    "numpy_1_21_6_requires_python": ">=3.7,<3.11",
-    "torch_1_12_1_pypi_cpython_wheels": [
-      "cp37",
-      "cp38",
-      "cp39",
-      "cp310"
-    ],
-    "upstream_prebuilt_native_extensions": "Linux CPython 3.7/3.10 .so; not Windows 3.13 binaries"
+  "model": {
+    "upstream": {
+      "commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+      "verified_files": {
+        "tsp_net.py": {
+          "git_blob": "f39628e45444708cf415a7a334af1ef2214b27da",
+          "sha256": "78ea8aac5421d9d6cf6e66ed12ea69616d574a11f72e7366c2fe72c9d4efb3c7"
+        },
+        "utils/tsp_diffusion.py": {
+          "git_blob": "cff1875af7cf60a520a9d1ada08063c85fb5df65",
+          "sha256": "012f822ba5bb7a305c1f3af467d7639b25c5e57d7589ce4b3d94482ffd57ae8d"
+        },
+        "utils/tsp_utils.py": {
+          "git_blob": "9224b8d00a1be223fd16cba70f3770507439e5a8",
+          "sha256": "6a2b4f80d76a7718d6b693370637e43b2bdac055403350f4704de486407192bf"
+        }
+      }
+    },
+    "checkpoint_sha256": "77a65b3a38f18c42aa2bf25b3607cd48aa0cff0808ab2f2d2742ca075a2a03fe",
+    "checkpoint_bytes": 61138225,
+    "torch": "2.5.1+cu121",
+    "numpy": "1.26.4",
+    "cuda_build": "12.1",
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "layers": 6,
+    "hidden_dim": 256,
+    "out_channels": 2,
+    "parameters": 5125122,
+    "load_seconds": 0.9203828000026988,
+    "diffusion_steps": 1000,
+    "diffusion_schedule": "linear",
+    "training_executed": false,
+    "checkpoint_loaded_strict": true,
+    "decoder": "official numpy_merge; no built-in 2-opt",
+    "adaptation": "standalone official TmEncoder+CategoricalDiffusion; bypass Lightning trainer and native Cython import"
   },
   "experiment": {
-    "status": "not_run_environment_and_artifacts_unprepared",
-    "model_inference_executed": false,
-    "checkpoint_loaded": false,
-    "learned_tour_produced": false,
-    "measurement_seconds": null,
-    "tour_length": null,
-    "gap_percent": null,
-    "paper_metrics_are_local_measurements": false,
-    "note": "No pretrained weights, no official test data and missing pinned dependencies. No synthetic inference result substituted."
+    "directory": "results/frontier_compare",
+    "independent_instances": 20,
+    "cities": 20,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "inference_steps": [
+      4,
+      16
+    ],
+    "records": 560,
+    "reference": "HiGHS certified MILP",
+    "training_data_used": false,
+    "official_test_data_used": false
   },
-  "objective_warning": "Official TSPEvaluator sums floating Euclidean distances; local TSPLIB EUC_2D sums per-edge floor(distance+0.5). Any later TSPLIB neural tour must be re-scored under the local integer objective.",
-  "preflight_command": "python frontier/preflight.py --output frontier/preflight-current.json",
-  "preflight_exit_code": 2,
-  "evidence_manifest": "frontier/evidence/download-log.json"
+  "port": {
+    "unmodified": "official TmEncoder and CategoricalDiffusion",
+    "decoder": "official numpy_merge function, AST-extracted unchanged to bypass native import",
+    "local_search": "shared project 2-opt applied after best decoded route; not official batched per-candidate 2-opt",
+    "not_claimed": "exact old training-stack or paper latency reproduction"
+  },
+  "history": "frontier/history/v1-status.json",
+  "code_license": "MIT",
+  "separate_weight_license_observed": false
 }

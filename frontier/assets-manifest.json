@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "url": "https://drive.google.com/uc?id=1--WS-QuU9N5Sv7DS2slPXmwGFvthiHAq",
+    "filename": "tsp20.ckpt",
+    "bytes": 61138225,
+    "sha256": "77a65b3a38f18c42aa2bf25b3607cd48aa0cff0808ab2f2d2742ca075a2a03fe"
+  },
+  "official_commit": "d6f128b6d94835f6da8eec2a4d55a540af32aeb2",
+  "verified_source": {
+    "tsp_net.py": {
+      "git_blob": "f39628e45444708cf415a7a334af1ef2214b27da",
+      "sha256": "78ea8aac5421d9d6cf6e66ed12ea69616d574a11f72e7366c2fe72c9d4efb3c7"
+    },
+    "utils/tsp_diffusion.py": {
+      "git_blob": "cff1875af7cf60a520a9d1ada08063c85fb5df65",
+      "sha256": "012f822ba5bb7a305c1f3af467d7639b25c5e57d7589ce4b3d94482ffd57ae8d"
+    },
+    "utils/tsp_utils.py": {
+      "git_blob": "9224b8d00a1be223fd16cba70f3770507439e5a8",
+      "sha256": "6a2b4f80d76a7718d6b693370637e43b2bdac055403350f4704de486407192bf"
+    }
+  }
+}
