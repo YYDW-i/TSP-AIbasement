@@ -7,3 +7,4 @@ tmp/
 frontier/vendor/
 frontier/checkpoints/
 results/*/raw.jsonl
+results/interrupted/*.jsonl

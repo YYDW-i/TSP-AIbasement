@@ -21,12 +21,15 @@ python -m venv .venv
 .\run.ps1 test
 .\run.ps1 quick
 .\run.ps1 full
+.\.venv\Scripts\python.exe -m experiments.validate_mechanisms --eval-budget 20000 --repeats 10
 .\run.ps1 report
 ```
 
 通用入口为 `python -m experiments.run quick|full|report`。`full --config experiments/full.json` 调整种子重复数、评价上限及秒数。正式模式从头写结果；保存旧实验请先复制目录。`--resume` 仅允许源码哈希和任务列表一致，配置或代码改变会拒绝续跑。计时批次串行执行，请避免并发计算负载。固定时间组会随硬件、负载改变；固定种子的评价预算组更适合逐值复现。
 
 本机缺失依赖位于 `.venv/packages`，文档库使用 Codex bundled Python；`run.ps1` 优先选择仓库虚拟环境，再选本机runtime，最后回退PATH Python。算法不依赖本机绝对路径。实际环境及源码哈希保存在各组 `environment.json`，依赖版本快照见 `results/dependencies.txt`。
+
+`requirements-lock.txt` 是本次 Python 3.12 环境的实际直接及传递依赖版本。中文绘图需要 SimHei 或 Noto Sans CJK SC 字体。本仓库已附正式数据；若重新执行补充验证，需要先将旧 `results/validation` 另存至新目录，避免默认防覆盖检查拒绝写入。
 
 补充验证在主计时批次结束后运行，默认拒绝覆盖已有结果：
 
