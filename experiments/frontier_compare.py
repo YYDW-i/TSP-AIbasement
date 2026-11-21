@@ -413,6 +413,7 @@ def run_benchmark(*, out, repo, checkpoint, count=20, seeds=3, seconds=1., steps
         started = perf_counter()
         solver = solver_provider(repo=repo, checkpoint=checkpoint, device=device)
         jobs["load_seconds"] = perf_counter() - started
+        jobs["model_metadata"] = getattr(solver, "metadata", {})
         warmup = Instance("neural_warmup_tune20", np.random.default_rng(20260020).random((20, 2)))
         started = perf_counter()
         warmed = solver.solve(warmup, seed=991731, steps=min(steps))

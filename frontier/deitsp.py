@@ -15,6 +15,8 @@ from time import perf_counter
 import numpy as np
 from core.model import Result,valid_route,tour_length
 
+# 必须在进程第一次CUDA矩阵运算之前设置，而不能等到对象构造时才设置。
+os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG',':4096:8')
 ROOT=Path(__file__).resolve().parents[1]
 PINNED='d6f128b6d94835f6da8eec2a4d55a540af32aeb2'
 UPSTREAM_FILES=('tsp_net.py','utils/tsp_diffusion.py','utils/tsp_utils.py')
@@ -102,7 +104,6 @@ def _module(path,name):
 class DEITSPSolver:
     def __init__(self,repo,checkpoint,device='cuda'):
         started=perf_counter()
-        os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG',':4096:8')
         import torch
         self.torch=torch; self.repo=Path(repo).resolve(); self.checkpoint=Path(checkpoint).resolve()
         self.upstream=verify_upstream(self.repo)
