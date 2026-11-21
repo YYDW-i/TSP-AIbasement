@@ -25,7 +25,7 @@ def paired_stats(before,after):
     nz=delta[abs(delta)>1e-10]; ranks=rankdata(abs(nz))
     rb=float(np.sum(np.sign(nz)*ranks)/ranks.sum()) if len(nz) else 0.
     ci=mean_ci(delta)
-    return dict(n=len(delta),mean_delta=float(delta.mean()),ci_low=ci[0],ci_high=ci[1],p=float(wilcoxon(nz,method='auto').pvalue) if len(nz) else 1.,rank_biserial=rb,win_rate=float(np.mean(delta<0)),tie_rate=float(np.mean(abs(delta)<1e-10)))
+    return dict(n=len(delta),mean_delta=float(delta.mean()),ci_low=ci[0],ci_high=ci[1],p=float(wilcoxon(nz,method='auto').pvalue) if len(nz) else 1.,rank_biserial=rb,win_rate=float(np.mean(delta < -1e-10)),tie_rate=float(np.mean(abs(delta)<=1e-10)))
 
 
 def setup_fonts():

@@ -14,3 +14,9 @@ def test_confidence_interval():
     assert mean_ci([4,4,4])==(4,4)
     lo,hi=mean_ci([1,2,3,4,5])
     assert lo<3<hi
+
+
+def test_roundoff_ties_are_not_also_wins():
+    from experiments.analyze import paired_stats
+    r=paired_stats([1,2],[1-1e-12,2])
+    assert r['win_rate']==0 and r['tie_rate']==1

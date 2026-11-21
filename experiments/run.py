@@ -80,9 +80,17 @@ def source_hash():
     return h.hexdigest()
 
 
+def validate_resume(out,jobs,hash_value):
+    previous=json.loads((Path(out)/'environment.json').read_text(encoding='utf-8'))
+    old_jobs=json.loads((Path(out)/'jobs.json').read_text(encoding='utf-8'))
+    if previous['source_hash']!=hash_value or old_jobs!=jobs:
+        raise ValueError('续跑源码或配置改变，请使用独立输出目录或从头运行，禁止混合记录')
+
+
 def run(mode,config=None,resume=False):
     out=ROOT/'results'/mode; out.mkdir(parents=True,exist_ok=True)
     instances=make_instances(); jobs=build_jobs(instances,mode,config)
+    if resume and (out/'raw.jsonl').exists(): validate_resume(out,jobs,source_hash())
     (ROOT/'data'/'generated.json').write_text(json.dumps({k:dict(coords=v.coords.tolist(),seed=v.source,distance_rule=v.distance_rule,known_opt=v.known_opt) for k,v in instances.items() if k.startswith(('test','tune'))},ensure_ascii=False,indent=2),encoding='utf-8')
     version=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
     meta=dict(start_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),python=sys.version,platform=platform.platform(),cpu_count=os.cpu_count(),numpy=np.__version__,git_commit=version,source_hash=source_hash(),mode=mode,config=config,jobs=len(jobs),budget_unit='完整路径评价和2-opt增量候选各计1；不等同FLOP；初始路径/局部搜索均计时',timing='同一进程串行执行，不并行跑计时实验；time截止允许一个原子操作收尾')
@@ -118,9 +126,11 @@ def run(mode,config=None,resume=False):
 def read_records(out):
     """提交压缩原始轨迹；工作目录也保留逐行明文便于检查与续跑。"""
     path=Path(out)/'raw.jsonl.gz'
+    plain=Path(out)/'raw.jsonl'
+    if plain.exists(): return [json.loads(s) for s in plain.read_text(encoding='utf-8').splitlines()]
     if path.exists():
         with gzip.open(path,'rt',encoding='utf-8') as stream: return [json.loads(s) for s in stream]
-    return [json.loads(s) for s in (Path(out)/'raw.jsonl').read_text(encoding='utf-8').splitlines()]
+    raise FileNotFoundError(f'缺少原始结果: {out}')
 
 
 def main():
@@ -129,6 +139,15 @@ def main():
     if args.mode!='report': run(args.mode,config,args.resume)
     from experiments.analyze import analyze
     analyze(args.results if args.mode=='report' else args.mode)
+    if args.mode=='report':
+        from report.compose import compose
+        from report.build import build_report
+        content=compose()
+        build_report(content,ROOT/'report'/'学号待填写+姓名待填写+实践作业.docx')
+        if os.name=='nt':
+            subprocess.run(['powershell','-NoProfile','-File',str(ROOT/'report'/'export_word.ps1'),'-InputDocx',str(ROOT/'report'/'学号待填写+姓名待填写+实践作业.docx'),'-OutputPdf',str(ROOT/'report'/'学号待填写+姓名待填写+实践作业.pdf')],check=True)
+        else:
+            print('已生成 DOCX；请用本地 Word/LibreOffice 导出 PDF 并检查排版。')
 
 
 if __name__=='__main__': main()
