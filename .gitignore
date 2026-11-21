@@ -2,6 +2,8 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .venv/
+.venv-frontier/
+docs/*.pdf
 tmp/
 *.tmp
 frontier/vendor/
